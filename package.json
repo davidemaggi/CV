@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "pdf": "node scripts/pdf.mjs",
-    "e2e": "playwright test"
+    "test:pdf": "node --test tests/pdf.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "pdfjs-dist": "^6.5.438",
     "playwright": "^1.65.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
