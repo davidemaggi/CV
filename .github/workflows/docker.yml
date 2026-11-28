@@ -2,7 +2,7 @@ name: Docker image
 
 # Builds the image (tests, site, PDFs) and pushes it to the GitHub Container Registry:
 # ghcr.io/<owner>/<repo>:latest on main, plus :<version> for v* tags.
-# Set the public URL of the site in the repository variable SITE_URL (Settings > Secrets and variables > Actions > Variables).
+# The public URL defaults to https://cv.davidemaggi.dev; override it with the repository variable SITE_URL.
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
         with:
           context: .
           push: true
-          build-args: SITE=${{ vars.SITE_URL || 'http://localhost:8080' }}
+          build-args: SITE=${{ vars.SITE_URL || 'https://cv.davidemaggi.dev' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

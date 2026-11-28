@@ -2,9 +2,9 @@
 
 My CV, written as a pull request: `feat: hire Davide Maggi`. The commits are my jobs, the checks are my certifications and the files changed are my skills. When you're done reviewing, hit Merge.
 
-- Web: Italian at `/it/`, English at `/en/`
-- PDF, pull request edition: `/davide-maggi-cv-it.pdf`, `/davide-maggi-cv-en.pdf`
-- PDF, plain ATS edition: `/davide-maggi-cv-it-ats.pdf`, `/davide-maggi-cv-en-ats.pdf`
+- Web: [cv.davidemaggi.dev](https://cv.davidemaggi.dev/) (Italian and English)
+- PDF, pull request edition: [Italiano](https://cv.davidemaggi.dev/davide-maggi-cv-it.pdf) · [English](https://cv.davidemaggi.dev/davide-maggi-cv-en.pdf)
+- PDF, plain ATS edition: [Italiano](https://cv.davidemaggi.dev/davide-maggi-cv-it-ats.pdf) · [English](https://cv.davidemaggi.dev/davide-maggi-cv-en-ats.pdf)
 
 It ships as a Docker image on the GitHub Container Registry (see [Deploy](#deploy)).
 
@@ -47,14 +47,14 @@ The site ships as a Docker image. The `Dockerfile` has two stages:
 1. `build`, on the Playwright image: runs the tests, builds the site, prints the PDFs and checks them. If any of that fails, the image doesn't build.
 2. The final image: unprivileged nginx (`docker/nginx.conf`) serving `dist/` on port 8080. No Node, no Chromium.
 
-`SITE` is the public URL of the site (canonical links, Open Graph tags, the link in the PDF footer). Pass it at build time:
+`SITE` is the public URL of the site (canonical links, Open Graph tags, the link in the PDF footer). It defaults to `https://cv.davidemaggi.dev`; pass another one at build time if needed:
 
 ```sh
 docker build --build-arg SITE=https://cv.example.com -t cv .
 docker run --rm -p 8080:8080 cv   # http://localhost:8080/
 ```
 
-Every push to `main` (and every `v*` tag) runs `.github/workflows/docker.yml`, which builds the image and pushes it to `ghcr.io/<owner>/<repo>` with the `latest`, `sha-<commit>` and, for tags, version tags. Set the public URL in the repository variable `SITE_URL` (Settings, Secrets and variables, Actions, Variables). The package starts out private on GHCR: make it public from its settings page if the server should pull it without logging in.
+Every push to `main` (and every `v*` tag) runs `.github/workflows/docker.yml`, which builds the image and pushes it to `ghcr.io/<owner>/<repo>` with the `latest`, `sha-<commit>` and, for tags, version tags. To build for another URL, set the repository variable `SITE_URL` (Settings, Secrets and variables, Actions, Variables). The package starts out private on GHCR: make it public from its settings page if the server should pull it without logging in.
 
 To push by hand instead:
 

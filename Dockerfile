@@ -8,7 +8,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 # Public URL of the site, for canonical links, Open Graph tags and the PDF footer.
-ARG SITE=http://localhost:8080
+ARG SITE=https://cv.davidemaggi.dev
 ENV SITE=$SITE BASE=/
 RUN npm test \
  && npm run build \
