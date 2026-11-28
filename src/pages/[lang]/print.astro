@@ -1,9 +1,17 @@
 ---
 // A4 print view, the source of the PDFs. Built for ATS first:
 // one column, standard section headings, "role, company, dates" order, numeric dates, plain-text contacts.
-// The pull request concept stays as decoration next to that structure, never in place of it.
+// The pull request concept stays as decoration next to that structure, never in place of it:
+// every git-flavoured string goes through <Outline>, so it is drawn as glyph shapes and kept out of the extracted text.
+import '@fontsource/bricolage-grotesque/600.css'
+import '@fontsource/bricolage-grotesque/700.css'
+import '@fontsource/bricolage-grotesque/800.css'
+import '@fontsource/geist/400.css'
+import '@fontsource/geist/600.css'
+import '@fontsource/geist-mono/500.css'
 import Base from '../../layouts/Base.astro'
 import Icon from '../../components/Icon.astro'
+import Outline from '../../components/Outline.astro'
 import { LOCALES, getCv, type Locale } from '../../data'
 import { UI } from '../../i18n/ui'
 import { currentMonth, formatDuration, formatMonthNumeric, monthsBetween } from '../../lib/format'
@@ -28,6 +36,8 @@ const author = cv.reviews.find((r) => r.author === 'davidemaggi')
 const period = (start: string, end: string | null) =>
   `${formatMonthNumeric(start)} - ${end ? formatMonthNumeric(end) : ats.present}`
 const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
+// Only set for the private copy (npm run pdf:private), so the public PDF never carries a phone number.
+const phone = process.env.PHONE?.trim()
 ---
 <Base locale={locale} title={cv.meta.title} description={cv.meta.description} print>
   <div class="p-sheet">
@@ -35,11 +45,12 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
       <div class="p-band__text">
         <h1 class="p-name">{cv.person.name}</h1>
         <p class="p-role">{cv.person.role}</p>
-        <p class="p-sentence">
-          <span class="p-status"><Icon name="pr" size={10} />{ui.open}</span>
-          <span class="p-pr">{cv.pr.title} #{cv.pr.number}</span>
-          davidemaggi {ui.wantsToMerge(cv.commits.length)} <code>{cv.pr.target}</code>
-        </p>
+        <div class="p-sentence">
+          <span class="p-status"><Icon name="pr" size={10} /><Outline text={ui.open} font="sansBold" /></span>
+          <Outline class="p-pr" text={`${cv.pr.title} #${cv.pr.number}`} />
+          <Outline text={`davidemaggi ${ui.wantsToMerge(cv.commits.length)}`} font="sans" />
+          <span class="p-target"><Outline text={cv.pr.target} /></span>
+        </div>
       </div>
       <img class="p-avatar" src={`${base}${cv.person.avatar}`} alt={ui.avatarAlt} width="96" height="96" />
     </header>
@@ -47,30 +58,39 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
     <p class="p-contact">
       <span>{cv.person.location}</span>
       <span><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></span>
+      {phone && <span><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></span>}
       {cv.person.links.map((l) => <span><a href={l.href}>{bare(l.href)}</a></span>)}
     </p>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.summary}<span class="p-git">README.md</span></h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.summary}</h2><Outline class="p-git" text="README.md" /></div>
       <div class="p-summary">
         {cv.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.experience}<span class="p-git">git log · {ui.commitsTitle(cv.commits.length)}</span></h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.experience}</h2><Outline class="p-git" text={`git log · ${ui.commitsTitle(cv.commits.length)}`} /></div>
       <div class="p-jobs">
         {cv.commits.map((c) => (
           <article class="p-job">
-            <div class="p-job__head">
-              <h3 class="p-job__title"><strong>{c.role}</strong>, {c.company}</h3>
+            <div class="p-job__row">
+              <h3 class="p-job__title">{c.role}</h3>
               <p class="p-job__dates">{period(c.start, c.end)}</p>
             </div>
-            <p class="p-job__sub">
-              {c.client && <span>{ui.client}: {c.client}</span>}
-              <span class="p-muted">{formatDuration(monthsBetween(c.start, c.end ?? currentMonth()), locale)}</span>
-              <span class="p-commit"><code class="p-sha">{c.sha}</code> {c.message}</span>
-            </p>
+            <div class="p-job__row">
+              <p class="p-job__company">{c.company}</p>
+              <div class="p-commit">
+                <span class="p-sha"><Outline text={c.sha} /></span>
+                <Outline text={c.message} />
+                <Outline class="p-muted" text={formatDuration(monthsBetween(c.start, c.end ?? currentMonth()), locale)} font="sans" />
+              </div>
+            </div>
+            {(c.unit || c.client) && (
+              <p class="p-job__sub">
+                {[c.unit && `${ats.unit}: ${c.unit}`, c.client && `${ui.client}: ${c.client}`].filter(Boolean).join(' · ')}
+              </p>
+            )}
             <p class="p-job__body">{c.body}</p>
             {(c.added.length > 0 || c.removed.length > 0) && (
               <ul class="p-diff">
@@ -85,7 +105,7 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
     </section>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.skills}<span class="p-git">git diff --stat · <span class="p-plus">+{adds}</span> <span class="p-minus">-{dels}</span></span></h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.skills}</h2><Outline class="p-git" parts={[{ text: 'git diff --stat · ' }, { text: `+${adds}`, class: 'p-plus' }, { text: ' ' }, { text: `-${dels}`, class: 'p-minus' }]} /></div>
       <ul class="p-lines">
         {skills.map((f) => (
           <li><span class="p-label">{ats.skillLabels[f.id]}:</span> {f.note}</li>
@@ -94,7 +114,7 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
     </section>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.certifications}<span class="p-git"><Icon name="check" size={10} class="p-ok" />{totalChecks}/{totalChecks} {ui.diffChecks}</span></h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.certifications}</h2><span class="p-git"><Icon name="check" size={10} class="p-ok" /><Outline text={`${totalChecks}/${totalChecks} ${ui.diffChecks}`} /></span></div>
       <div class="p-certs">
         {cv.checkGroups.map((g) => (
           <div class="p-group">
@@ -110,7 +130,7 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
     </section>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.projects}<span class="p-git">{ats.newFiles(cv.projects.length)}</span></h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.projects}</h2><Outline class="p-git" text={ats.newFiles(cv.projects.length)} /></div>
       <ul class="p-lines">
         {cv.projects.map((p) => (
           <li>
@@ -122,13 +142,13 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
     </section>
 
     <section class="p-section">
-      <h2 class="p-h">{ats.languages}</h2>
+      <div class="p-hrow"><h2 class="p-h">{ats.languages}</h2></div>
       <p>{cv.person.languages.join(', ')}</p>
     </section>
 
     {author && (
       <section class="p-section">
-        <h2 class="p-h">{ats.interests}<span class="p-git">davidemaggi {ui.commented}</span></h2>
+        <div class="p-hrow"><h2 class="p-h">{ats.interests}</h2><Outline class="p-git" text={`davidemaggi ${ui.commented}`} /></div>
         <p class="p-ink2">{author.body}</p>
       </section>
     )}

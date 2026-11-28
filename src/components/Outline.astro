@@ -1,0 +1,16 @@
+---
+// Decorative text drawn as glyph outlines: visible in the PDF, absent from its extracted text. See src/lib/outline.ts.
+import { outline, type OutlineFont, type OutlinePart } from '../lib/outline'
+
+interface Props { text?: string; parts?: OutlinePart[]; font?: OutlineFont; class?: string }
+const { text, parts, font = 'mono', class: cls } = Astro.props
+const o = outline(parts ?? [{ text: text ?? '', font }])
+---
+<svg
+  class:list={['ol', cls]}
+  viewBox={o.viewBox}
+  style={`width:${o.width.toFixed(3)}em;height:${o.height.toFixed(3)}em;vertical-align:${o.baseline.toFixed(3)}em`}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>{o.paths.map((p) => <path d={p.d} class={p.class} />)}</svg>

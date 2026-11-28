@@ -38,8 +38,8 @@ describe('cv data', () => {
   })
 
   it('uses the public contact email', () => {
-    expect(en.person.email).toBe('me@davidemaggi.dev')
-    expect(it_.person.email).toBe('me@davidemaggi.dev')
+    expect(en.person.email).toBe('davide.maggi@proton.me')
+    expect(it_.person.email).toBe('davide.maggi@proton.me')
   })
 
   it('contains no em or en dashes in prose', () => {

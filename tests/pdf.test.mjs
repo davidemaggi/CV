@@ -1,53 +1,94 @@
-// Checks the generated PDFs: A4, two pages at most, and readable by an ATS
-// (extractable text, standard section headings in reading order, the name before any decoration, parseable dates).
+// Checks the generated PDFs: A4, two pages at most, and readable by an ATS.
+// Everything here runs on the text a parser would extract: section headings alone on their line,
+// "role, dates, company" for each job, no git decoration in the text stream, and no Type 3 fonts.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 const EXPECT = {
-  en: { headings: ['Summary', 'Experience', 'Skills', 'Certifications', 'Languages'], present: 'Present' },
-  it: { headings: ['Profilo', 'Esperienza', 'Competenze', 'Certificazioni', 'Lingue'], present: 'Presente' },
+  en: {
+    headings: ['Summary', 'Experience', 'Skills', 'Certifications', 'Open source projects', 'Languages', 'Interests'],
+    present: 'Present',
+  },
+  it: {
+    headings: ['Profilo', 'Esperienza', 'Competenze', 'Certificazioni', 'Progetti open source', 'Lingue', 'Interessi'],
+    present: 'Presente',
+  },
 }
 
-async function extract(lang) {
+// Strings that belong to the pull request decoration. They are drawn as vector shapes, so they must not be extractable.
+const DECORATION = [/README\.md/, /git log/, /git diff/, /checks? (passed|superati)/, /feat:/, /feat\(/, /a22c0de/, /e20j4va/, /#1987/, /commented|ha commentato/, /new files|file nuovi/]
+
+async function load(lang) {
   const data = new Uint8Array(await readFile(`dist/davide-maggi-cv-${lang}.pdf`))
-  const pdf = await getDocument({ data, useSystemFonts: true }).promise
-  const pages = []
+  return { data, pdf: await getDocument({ data: data.slice(), useSystemFonts: true }).promise }
+}
+
+async function pages(pdf) {
+  const out = []
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i)
     const { width, height } = page.getViewport({ scale: 1 })
-    const content = await page.getTextContent()
-    pages.push({ width, height, text: content.items.map((it) => it.str).join(' ') })
+    const { items } = await page.getTextContent()
+    out.push({ width, height, items: items.filter((it) => it.str.trim()) })
   }
-  return pages
+  return out
+}
+
+/** Groups text items into lines by baseline, the way most parsers rebuild the reading order. */
+function lines(items) {
+  const rows = []
+  for (const it of items) {
+    const y = Math.round(it.transform[5])
+    const row = rows.find((r) => Math.abs(r.y - y) <= 2)
+    if (row) row.parts.push(it)
+    else rows.push({ y, parts: [it] })
+  }
+  return rows
+    .sort((a, b) => b.y - a.y)
+    .map((r) => r.parts.sort((a, b) => a.transform[4] - b.transform[4]).map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim())
 }
 
 for (const lang of ['it', 'en']) {
   test(`davide-maggi-cv-${lang}.pdf`, async () => {
-    const pages = await extract(lang)
-    assert.ok(pages.length >= 1 && pages.length <= 2, `expected 1-2 pages, got ${pages.length}`)
-    for (const p of pages) assert.ok(Math.abs(p.width - 595) < 2 && Math.abs(p.height - 842) < 2, `not A4: ${p.width}x${p.height}`)
+    const { data, pdf } = await load(lang)
+    const ps = await pages(pdf)
+    assert.ok(ps.length >= 1 && ps.length <= 2, `expected 1-2 pages, got ${ps.length}`)
+    for (const p of ps) assert.ok(Math.abs(p.width - 595) < 2 && Math.abs(p.height - 842) < 2, `not A4: ${p.width}x${p.height}`)
 
-    const text = pages.map((p) => p.text).join('\n')
+    // Old ATS (some Taleo and iCIMS versions) read Type 3 fonts as empty text.
+    const types = new Set(new TextDecoder('latin1').decode(data).match(/\/Subtype\s*\/(Type3|TrueType|Type0|Type1|CIDFontType[02])/g))
+    assert.ok(![...types].some((t) => t.includes('Type3')), `Type 3 fonts embedded: ${[...types].join(', ')}`)
+
+    const all = ps.flatMap((p) => lines(p.items))
+    const text = all.join('\n')
     const { headings, present } = EXPECT[lang]
 
-    // The name is the first thing a parser reads, before the "feat:" decoration.
-    assert.ok(text.trimStart().startsWith('Davide Maggi'), `text starts with: ${text.trimStart().slice(0, 40)}`)
-    assert.match(text, /me@davidemaggi\.dev/)
+    // The name is the first item, in one piece, and the headline follows it.
+    assert.equal(ps[0].items[0].str.trim(), 'Davide Maggi')
+    assert.equal(all[1], 'Engineering Manager & Software Architect')
+    assert.match(text, /davide\.maggi@proton\.me/)
     assert.match(text, /linkedin\.com\/in\/davidemaggi/)
 
-    // Standard headings, in the usual order.
+    // Each section heading is alone on its line, in the usual order.
     let last = -1
     for (const h of headings) {
-      const at = text.indexOf(h)
-      assert.ok(at > last, `heading "${h}" missing or out of order`)
+      const at = all.indexOf(h)
+      assert.ok(at > last, `heading "${h}" not alone on a line, or out of order`)
       last = at
     }
 
-    // Each job reads "role, company, dates" with numeric dates.
-    assert.match(text, new RegExp(`Accenture Industry X\\s+06/2022 - ${present}`))
-    assert.match(text, /Engineering S\.p\.A\.\s+04\/2020 - 05\/2022/)
+    // Each job: role and dates on one line, the company alone on the next one.
+    const job = (role, dates, company) => {
+      const at = all.findIndex((l) => l === `${role} ${dates}`)
+      assert.ok(at >= 0, `no line "${role} ${dates}"`)
+      assert.equal(all[at + 1], company)
+    }
+    job('Manager, System Architect', `06/2022 - ${present}`, 'Accenture Industry X')
+    job('Head of Java Development', '04/2020 - 05/2022', 'Engineering S.p.A.')
+
+    for (const d of DECORATION) assert.doesNotMatch(text, d)
     assert.doesNotMatch(text, /→/)
   })
 }

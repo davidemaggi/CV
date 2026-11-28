@@ -2,10 +2,10 @@ import type { LocaleText } from './text'
 
 const it: LocaleText = {
   meta: {
-    title: 'Davide Maggi · Manager & System Architect',
+    title: 'Davide Maggi · Engineering Manager & Software Architect',
     description: 'Il CV di Davide Maggi, scritto come una pull request. Fai la review, poi mergia.',
   },
-  role: 'Manager & System Architect',
+  role: 'Engineering Manager & Software Architect',
   location: 'Rapallo (Genova)',
   phone: 'Su richiesta',
   languages: ['Italiano (madrelingua)', 'Inglese (C2)', 'Francese', 'Spagnolo'],
@@ -37,7 +37,7 @@ const it: LocaleText = {
     },
     'engineering-java': {
       message: 'feat(java): responsabile di tutti i progetti Java della BU Travel',
-      role: 'Head of Java Development, Travel, Hospitality & Logistics',
+      role: 'Head of Java Development',
       client: 'Alpitour',
       body: 'Rispondevo di tutti i progetti Java della business unit: rapporto con il cliente, design completo della soluzione, selezione e mentoring degli sviluppatori. La maggior parte del tempo l\'ho passata su Alpitour, come solution architect e tech lead su piattaforme sia trasversali che di brand, riportando direttamente al top management IT. Quando un progetto aveva bisogno di mani, scrivevo ancora codice back end e front end.',
       added: ['selezione e mentoring', 'responsabilità sul cliente'],

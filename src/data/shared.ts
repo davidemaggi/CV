@@ -3,7 +3,7 @@
 
 export const PERSON = {
   name: 'Davide Maggi',
-  email: 'me@davidemaggi.dev',
+  email: 'davide.maggi@proton.me',
   avatar: 'avatar.jpg',
   links: [
     { label: 'LinkedIn', handle: 'in/davidemaggi', href: 'https://www.linkedin.com/in/davidemaggi' },
@@ -29,6 +29,7 @@ export const COMMITS = [
     id: 'engineering-java',
     sha: 'e20j4va',
     company: 'Engineering S.p.A.',
+    unit: 'Travel, Hospitality & Logistics',
     logo: 'logos/engineering.svg',
     start: '2020-04',
     end: '2022-05',

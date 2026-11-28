@@ -18,7 +18,9 @@ The content lives in `src/data/`:
 
 The tests check that the two languages stay in sync, so a job added to one and forgotten in the other fails the build.
 
-The PDFs aren't hand-made. `scripts/pdf.mjs` opens the A4 print view (`/it/print/`, `/en/print/`) in headless Chromium and prints it. The text stays selectable, so an ATS can read it. The same script screenshots the social preview image.
+The PDFs aren't hand-made. `scripts/pdf.mjs` opens the A4 print view (`/it/print/`, `/en/print/`) in headless Chromium and prints it. The same script screenshots the social preview image.
+
+The print view is laid out for ATS parsers first: one column, plain section headings, role, dates and company on their own lines, static fonts (Chromium turns variable fonts into Type 3, which some older ATS can't read). The pull request decoration (git commands, commit hashes, the "Open" pill) is drawn as glyph outlines by `src/components/Outline.astro`, so it shows up in the PDF but not in the text a parser extracts.
 
 ## Running it
 
@@ -33,7 +35,8 @@ npm run dev                       # http://localhost:4321/CV/
 | `npm test` | Data and formatting tests |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run pdf` | Prints the PDFs and `og.png` into `dist/` (run `build` first) |
-| `npm run test:pdf` | Checks the PDFs: A4, two pages at most, text extractable |
+| `npm run test:pdf` | Checks the PDFs the way an ATS reads them: A4, two pages at most, headings alone on their line, no git decoration in the text, no Type 3 fonts |
+| `PHONE="+39 ..." npm run pdf:private` | Builds a copy with your phone number into `private/` (gitignored). The public PDFs never include it |
 
 ## Deploy
 

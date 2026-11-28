@@ -18,6 +18,8 @@ export interface Commit {
   removed: string[]
   stack: string[]
   client?: string
+  /** Business unit inside the company, kept out of the role so parsers can split role and employer. */
+  unit?: string
 }
 
 export interface Check {

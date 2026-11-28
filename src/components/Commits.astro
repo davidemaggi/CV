@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL
               <img class="commit__logo" src={`${base}${c.logo}`} alt="" width="40" height="40" loading="lazy" />
               <div class="commit__titles">
                 <h3 class="commit__msg">{c.message}</h3>
-                <p class="commit__who"><strong>{c.role}</strong> <span class="muted">·</span> {c.company}{c.client && <> <span class="muted">·</span> <span class="muted">{ui.client}:</span> {c.client}</>}</p>
+                <p class="commit__who"><strong>{c.role}</strong> <span class="muted">·</span> {c.company}{c.unit && <> <span class="muted">·</span> {c.unit}</>}{c.client && <> <span class="muted">·</span> <span class="muted">{ui.client}:</span> {c.client}</>}</p>
               </div>
               <div class="commit__meta">
                 <code class="sha">{c.sha}</code>

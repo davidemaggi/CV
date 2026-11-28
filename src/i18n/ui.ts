@@ -62,6 +62,7 @@ const en = {
     interests: 'Interests',
     present: 'Present',
     stack: 'Stack',
+    unit: 'Business unit',
     newFiles: (n: number) => `+${n} new files`,
     skillLabels: {
       people: 'Leadership', delivery: 'Delivery', architecture: 'Architecture', cloud: 'Cloud and infrastructure',
@@ -133,6 +134,7 @@ const it: Ui = {
     interests: 'Interessi',
     present: 'Presente',
     stack: 'Stack',
+    unit: 'Business unit',
     newFiles: (n: number) => `+${n} file nuovi`,
     skillLabels: {
       people: 'Leadership', delivery: 'Delivery', architecture: 'Architettura', cloud: 'Cloud e infrastruttura',
