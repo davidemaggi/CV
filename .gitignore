@@ -1,0 +1,25 @@
+# deps
+node_modules/
+
+# build
+dist/
+.astro/
+
+# generated PDFs (built in CI)
+public/*.pdf
+
+# test output
+test-results/
+playwright-report/
+screenshots/
+
+# env / local
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.log
