@@ -74,14 +74,16 @@ html.is-print {
 .p-avatar { width: 23mm; height: 23mm; border-radius: 50%; object-fit: cover; border: 1mm solid #6a4fd6; }
 
 /* ---------- contact ---------- */
-/* Every item starts with its separator; the row is shifted left by one separator width and clipped,
-   so an item that wraps to the start of a line doesn't show a dangling "·". */
+/* Every item starts with its separator; the row is shifted left by one separator width and the wrapper
+   hides the overflow, so an item that wraps to the start of a line doesn't show a dangling "·".
+   overflow, not clip-path: clip-path changes Chromium's paint order, which moves the contacts to the end
+   of the page in the PDF text stream, and parsers that read in stream order find them inside Skills. */
 .p-contact {
-  display: flex; flex-wrap: wrap;
-  margin-left: -3.6mm; clip-path: inset(0 0 0 3.6mm);
+  overflow: hidden;
   padding: 2.6mm 0; border-bottom: 1px solid var(--line);
   font-size: 7.7pt; color: var(--ink-2);
 }
+.p-contact__row { display: flex; flex-wrap: wrap; margin-left: -3.6mm; }
 .p-contact span::before { content: '·'; display: inline-block; width: 3.6mm; text-align: center; color: var(--line-2); }
 
 /* ---------- sections ---------- */

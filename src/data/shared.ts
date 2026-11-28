@@ -5,7 +5,7 @@ export const PERSON = {
   name: 'Davide Maggi',
   email: 'davide.maggi@proton.me',
   phone: '+39 351 573 1316',
-  avatar: 'avatar.jpg',
+  avatar: 'davide-maggi.jpg',
   links: [
     { label: 'LinkedIn', handle: 'in/davidemaggi', href: 'https://www.linkedin.com/in/davidemaggi' },
     { label: 'GitHub', handle: 'davidemaggi', href: 'https://github.com/davidemaggi' },

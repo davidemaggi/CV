@@ -53,12 +53,14 @@ const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
       <img class="p-avatar" src={`${base}${cv.person.avatar}`} alt={ui.avatarAlt} width="96" height="96" />
     </header>
 
-    <p class="p-contact">
+    <div class="p-contact">
+      <p class="p-contact__row">
       <span>{cv.person.location}</span>
       <span><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></span>
       <span><a href={`tel:${cv.person.phone.replace(/[^+\d]/g, '')}`}>{cv.person.phone}</a></span>
       {cv.person.links.map((l) => <span><a href={l.href}>{bare(l.href)}</a></span>)}
-    </p>
+      </p>
+    </div>
 
     <section class="p-section">
       <div class="p-hrow"><h2 class="p-h">{ats.summary}</h2><Outline class="p-git" text="README.md" /></div>

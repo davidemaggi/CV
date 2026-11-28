@@ -72,6 +72,15 @@ for (const lang of ['it', 'en']) {
     assert.match(text, /\+39 351 573 1316/)
     assert.match(text, /linkedin\.com\/in\/davidemaggi/)
 
+    // Parsers like pypdf or pdftotext -raw read items in the order they are written, not by position.
+    // In that order the contacts must come right after the headline, before the first section.
+    const raw = ps[0].items.map((it) => it.str.trim())
+    const firstHeading = raw.indexOf(headings[0])
+    for (const c of [/Rapallo/, /davide\.maggi@proton\.me/, /\+39 351 573 1316/, /linkedin\.com/]) {
+      const at = raw.findIndex((s) => c.test(s))
+      assert.ok(at > 1 && at < firstHeading, `${c} is written at item ${at}, after "${headings[0]}" (item ${firstHeading})`)
+    }
+
     // Each section heading is alone on its line, in the usual order.
     let last = -1
     for (const h of headings) {

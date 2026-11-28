@@ -35,7 +35,7 @@ Voice from davidemaggi.dev: informal, self-ironic, Star Wars jokes (Empire suppo
 
 ## Evidence on Hand
 
-Real data only: roles 2006 to now, 25 certifications, 5 open source projects, avatar `public/avatar.jpg`, company logos `public/logos/`, project icons `public/projects/`. No testimonials from real people exist; review comments are authored by Davide or labeled bots, never fabricated colleagues.
+Real data only: roles 2006 to now, 25 certifications, 5 open source projects, avatar `public/davide-maggi.jpg`, company logos `public/logos/`, project icons `public/projects/`. No testimonials from real people exist; review comments are authored by Davide or labeled bots, never fabricated colleagues.
 
 ## Product Principles
 
