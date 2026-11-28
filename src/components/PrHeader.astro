@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+import { currentMonth, monthsBetween } from '../lib/format'
+
+interface Props { cv: CvData; ui: Ui; pdfHref: string; otherHref: string }
+const { cv, ui, pdfHref, otherHref } = Astro.props
+const base = import.meta.env.BASE_URL
+const first = cv.commits[cv.commits.length - 1]
+const years = Math.floor(monthsBetween(first.start, currentMonth()) / 12)
+const checks = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
+const [titleType, ...titleRest] = cv.pr.title.split(' ')
+---
+<header class="band" id="top">
+  <div class="wrap band__bar">
+    <a class="crumb" href={`${base}${cv.locale}/`}>
+      <Icon name="repo" /><span>davidemaggi</span><span class="crumb__sep">/</span><strong>cv</strong>
+    </a>
+    <nav class="band__tools" aria-label="Tools">
+      <a class="tool" href={otherHref} hreflang={ui.switchLangHref} lang={ui.switchLangHref}><Icon name="globe" />{ui.switchLang}</a>
+      <a class="tool" href={pdfHref} download><Icon name="download" />PDF</a>
+    </nav>
+  </div>
+
+  <div class="wrap band__head">
+    <div class="band__title">
+      <h1 class="pr-title">
+        <span class="pr-title__type">{titleType}</span>
+        <span class="pr-title__text">{titleRest.join(' ')}</span>
+        <span class="pr-title__num">#{cv.pr.number}</span>
+      </h1>
+      <p class="pr-meta">
+        <span class="status" data-status>
+          <span class="status__open"><Icon name="pr" />{ui.open}</span>
+          <span class="status__merged"><Icon name="merge" />{ui.merged}</span>
+        </span>
+        <span class="pr-meta__line">
+          <img class="avatar avatar--xs" src={`${base}${cv.person.avatar}`} alt="" width="20" height="20" />
+          <strong>davidemaggi</strong> {ui.wantsToMerge(cv.commits.length)}
+          <code class="branch">{cv.pr.target}</code> {ui.from} <code class="branch">{cv.pr.branch}</code>
+        </span>
+      </p>
+    </div>
+    <a class="btn btn--merge band__merge" href="#merge" data-merge><Icon name="merge" /><span data-merge-label>{ui.merge.button}</span></a>
+  </div>
+
+  <div class="wrap band__who">
+    <img class="avatar avatar--lg" src={`${base}${cv.person.avatar}`} alt={ui.avatarAlt} width="88" height="88" />
+    <div>
+      <p class="who__role">{cv.person.role}</p>
+      <p class="who__place"><Icon name="pin" />{cv.person.location}</p>
+    </div>
+    <dl class="diffstat">
+      <div><dt class="sr-only">{ui.diffYears}</dt><dd><span class="plus">+{years}</span> {ui.diffYears}</dd></div>
+      <div><dt class="sr-only">{ui.diffChecks}</dt><dd><Icon name="check" class="ok" /> {checks} {ui.diffChecks}</dd></div>
+      <div><dt class="sr-only">{ui.diffProjects}</dt><dd><Icon name="filePlus" /> {cv.projects.length} {ui.diffProjects}</dd></div>
+    </dl>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap tabs__row" role="tablist">
+      <a class="tab" role="tab" href="#conversation" data-tab="conversation"><Icon name="chat" />{ui.tabs.conversation}<span class="count">{cv.reviews.length + 1}</span></a>
+      <a class="tab" role="tab" href="#commits" data-tab="commits"><Icon name="commit" />{ui.tabs.commits}<span class="count">{cv.commits.length}</span></a>
+      <a class="tab" role="tab" href="#checks" data-tab="checks"><Icon name="check" />{ui.tabs.checks}<span class="count">{checks}</span></a>
+      <a class="tab" role="tab" href="#files" data-tab="files"><Icon name="file" />{ui.tabs.files}<span class="count">{cv.files.length}</span></a>
+    </div>
+  </nav>
+</header>

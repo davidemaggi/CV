@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+interface Props { cv: CvData; ui: Ui }
+const { cv, ui } = Astro.props
+const base = import.meta.env.BASE_URL
+const adds = cv.files.reduce((n, f) => n + f.additions, 0)
+const dels = cv.files.reduce((n, f) => n + f.deletions, 0)
+// Five-block diffstat bar, like a review tool would draw it.
+const blocks = (a: number, d: number) => {
+  const total = a + d
+  if (!total) return Array(5).fill('n')
+  const g = Math.round((a / total) * 5)
+  return [...Array(g).fill('a'), ...Array(5 - g).fill('d')]
+}
+---
+<section class="panel" id="files" data-panel="files" aria-label={ui.tabs.files}>
+  <div class="wrap">
+    <div class="panel__row">
+      <h2 class="panel__h"><Icon name="file" />{ui.filesTitle}</h2>
+      <p class="totals"><span class="plus">+{adds}</span> <span class="minus">−{dels}</span></p>
+    </div>
+    <p class="muted panel__sub">{ui.filesSub}</p>
+    <ul class="files">
+      {cv.files.map((f) => (
+        <li class="file">
+          <Icon name="file" />
+          <code class="file__path">{f.path}</code>
+          <span class="file__note">{f.note}</span>
+          <span class="file__stat"><span class="plus">+{f.additions}</span> <span class="minus">−{f.deletions}</span></span>
+          <span class="bar" aria-hidden="true">{blocks(f.additions, f.deletions).map((b) => <i class={`bar__${b}`}></i>)}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="panel__h panel__h--gap"><Icon name="filePlus" />{ui.projectsTitle}</h2>
+    <ul class="projects">
+      {cv.projects.map((p) => (
+        <li class="project">
+          <a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener" class="project__link">
+            <img class="project__icon" src={`${base}${p.icon}`} alt="" width="44" height="44" loading="lazy" />
+            <span class="project__name"><code>+ {p.name.toLowerCase()}/</code></span>
+            <span class="project__tag">{p.tagline}</span>
+            <span class="project__stack muted">{p.stack.join(' · ')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

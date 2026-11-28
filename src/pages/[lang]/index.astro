@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro'
+import PrHeader from '../../components/PrHeader.astro'
+import Conversation from '../../components/Conversation.astro'
+import Commits from '../../components/Commits.astro'
+import Checks from '../../components/Checks.astro'
+import FilesChanged from '../../components/FilesChanged.astro'
+import GitLog from '../../components/GitLog.astro'
+import { LOCALES, getCv, type Locale } from '../../data'
+import { UI } from '../../i18n/ui'
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }))
+}
+
+const locale = Astro.params.lang as Locale
+const cv = getCv(locale)
+const ui = UI[locale]
+const base = import.meta.env.BASE_URL
+const pdfHref = `${base}davide-maggi-cv-${locale}.pdf`
+const otherHref = `${base}${ui.switchLangHref}/`
+---
+<Base locale={locale} title={cv.meta.title} description={cv.meta.description}>
+  <PrHeader cv={cv} ui={ui} pdfHref={pdfHref} otherHref={otherHref} />
+  <main class="main">
+    <Conversation cv={cv} ui={ui} pdfHref={pdfHref} />
+    <Commits cv={cv} ui={ui} />
+    <Checks cv={cv} ui={ui} />
+    <FilesChanged cv={cv} ui={ui} />
+  </main>
+  <footer class="foot wrap">
+    <p>{cv.person.name} · <a href="https://github.com/davidemaggi/CV">github.com/davidemaggi/CV</a></p>
+    <p class="muted">{ui.gitlogHint}</p>
+  </footer>
+  <GitLog cv={cv} ui={ui} />
+  <script>import '../../scripts/app.ts'</script>
+</Base>

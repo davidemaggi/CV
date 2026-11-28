@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+interface Props { cv: CvData; ui: Ui }
+const { cv, ui } = Astro.props
+---
+<aside class="sidebar">
+  <section class="side">
+    <h2 class="side__h">{ui.sidebar.reviewers}</h2>
+    <p class="side__you"><span class="you-dot"><Icon name="user" /></span><strong>{ui.sidebar.you}</strong><span class="muted">{ui.sidebar.requested}</span></p>
+  </section>
+  <section class="side">
+    <h2 class="side__h">{ui.sidebar.labels}</h2>
+    <ul class="labels">{ui.labels.map((l, i) => <li class={`label label--${i % 4}`}>{l}</li>)}</ul>
+  </section>
+  <section class="side">
+    <h2 class="side__h">{ui.sidebar.languages}</h2>
+    <ul class="side__list">{cv.person.languages.map((l) => <li>{l}</li>)}</ul>
+  </section>
+  <section class="side">
+    <h2 class="side__h">{ui.sidebar.contact}</h2>
+    <ul class="side__list side__links">
+      <li><a href={`mailto:${cv.person.email}`}><Icon name="mail" />{cv.person.email}</a></li>
+      {cv.person.links.map((l) => <li><a href={l.href} rel="me noopener" target="_blank"><Icon name="link" />{l.handle}</a></li>)}
+      <li class="muted"><Icon name="phone" />{ui.sidebar.phone}: {cv.person.phone}</li>
+    </ul>
+  </section>
+</aside>

@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+interface Props { cv: CvData; ui: Ui; pdfHref: string }
+const { cv, ui, pdfHref } = Astro.props
+const checks = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
+const linkedin = cv.person.links.find((l) => l.label === 'LinkedIn')!
+---
+<section class="merge" id="merge" aria-labelledby="merge-title">
+  <span class="thread__avatar merge__icon" data-status-icon><Icon name="merge" size={20} /></span>
+  <div class="merge__box">
+    <div class="merge__row">
+      <span class="merge__ok"><Icon name="check" /></span>
+      <div>
+        <h2 class="merge__title" id="merge-title">{ui.merge.allPassed}</h2>
+        <p class="muted"><span data-check-count data-total={checks}>{checks}</span> / {ui.merge.successful(checks)}</p>
+      </div>
+    </div>
+    <div class="merge__row">
+      <span class="merge__ok"><Icon name="check" /></span>
+      <div>
+        <h3 class="merge__title">{ui.merge.noConflicts}</h3>
+        <p class="muted">{ui.merge.noConflictsSub}</p>
+      </div>
+    </div>
+    <div class="merge__row merge__row--action">
+      <button class="btn btn--merge btn--big" type="button" data-merge data-merge-main data-text-merging={ui.merge.merging} data-text-merged={ui.merged}><Icon name="merge" /><span data-merge-label>{ui.merge.button}</span></button>
+    </div>
+
+    <div class="merged" data-merged-panel tabindex="-1">
+      <p class="merged__title">{ui.merge.mergedTitle}</p>
+      <p class="muted">{ui.merge.mergedBody}</p>
+      <div class="merged__actions">
+        <a class="contact contact--primary" href={`mailto:${cv.person.email}`}><Icon name="mail" /><span>{cv.person.email}</span></a>
+        <button class="contact" type="button" data-copy={cv.person.email} data-copied={ui.merge.copied}><Icon name="copy" /><span>{ui.merge.copy}</span></button>
+        <a class="contact" href={linkedin.href} target="_blank" rel="noopener"><Icon name="link" /><span>LinkedIn</span></a>
+        <a class="contact" href={pdfHref} download><Icon name="download" /><span>{ui.merge.download}</span></a>
+      </div>
+    </div>
+  </div>
+</section>

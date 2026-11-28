@@ -1,0 +1,13 @@
+---
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+interface Props { cv: CvData; ui: Ui }
+const { cv, ui } = Astro.props
+const head = cv.commits[0]
+---
+<dialog class="gitlog" data-gitlog aria-label="git log">
+  <div class="gitlog__bar"><span>~/davidemaggi/cv</span><form method="dialog"><button class="gitlog__close">{ui.close}</button></form></div>
+  <pre class="gitlog__out"><span class="gitlog__prompt">$ git log --oneline</span>
+{cv.commits.map((c, i) => <><span class="gitlog__sha">{c.sha}</span> {i === 0 && <span class="gitlog__ref">(HEAD -&gt; main)</span>} {c.message}{'\n'}</>)}<span class="gitlog__prompt">$ git merge {cv.pr.branch.split(':')[1]}</span>
+Already up to date with {head.company}. Waiting for <span class="gitlog__ref">your-team</span>…</pre>
+</dialog>

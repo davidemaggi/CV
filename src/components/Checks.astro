@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+import { formatMonth } from '../lib/format'
+interface Props { cv: CvData; ui: Ui }
+const { cv, ui } = Astro.props
+const total = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
+---
+<section class="panel" id="checks" data-panel="checks" aria-label={ui.tabs.checks}>
+  <div class="wrap">
+    <h2 class="panel__h"><span class="merge__ok merge__ok--sm"><Icon name="check" /></span>{ui.checksTitle(total)}</h2>
+    <div class="checks">
+      {cv.checkGroups.map((g) => (
+        <details class="checkgroup" open>
+          <summary class="checkgroup__sum">
+            <span class="checkgroup__name">{g.label}</span>
+            <span class="muted">{g.checks.length}</span>
+          </summary>
+          <ul class="checklist">
+            {g.checks.map((c) => (
+              <li class="check">
+                <Icon name="check" class="ok" />
+                <span class="check__name">{c.name}</span>
+                <span class="check__issuer muted">{c.issuer}</span>
+                <time class="check__date" datetime={c.date}>{formatMonth(c.date, cv.locale)}</time>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

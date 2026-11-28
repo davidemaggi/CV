@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro'
+import Sidebar from './Sidebar.astro'
+import MergeBox from './MergeBox.astro'
+import type { CvData } from '../data/types'
+import type { Ui } from '../i18n/ui'
+interface Props { cv: CvData; ui: Ui; pdfHref: string }
+const { cv, ui, pdfHref } = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<section class="panel" id="conversation" data-panel="conversation" aria-label={ui.tabs.conversation}>
+  <div class="wrap convo">
+    <div class="thread">
+      <article class="comment comment--lead">
+        <img class="avatar avatar--sm thread__avatar" src={`${base}${cv.person.avatar}`} alt="" width="40" height="40" />
+        <header class="comment__head">
+          <strong>davidemaggi</strong> <span class="muted">{ui.commented}</span>
+          <span class="badge">{ui.authorBadge}</span>
+        </header>
+        <div class="comment__body prose">
+          <h2 class="lead-name">{cv.person.name}</h2>
+          {cv.summary.map((p, i) => <p class={i === 0 ? 'lede' : undefined}>{p}</p>)}
+        </div>
+      </article>
+
+      {cv.reviews.map((r) => (
+        <article class:list={['comment', { 'comment--bot': r.badge === 'Bot' }]}>
+          {r.badge === 'Bot'
+            ? <span class="avatar avatar--sm thread__avatar bot-avatar"><Icon name="terminal" /></span>
+            : <img class="avatar avatar--sm thread__avatar" src={`${base}${cv.person.avatar}`} alt="" width="40" height="40" />}
+          <header class="comment__head">
+            <strong>{r.author}{r.badge === 'Bot' && <span class="muted">[bot]</span>}</strong>
+            <span class="muted">{ui.commented}</span>
+            <span class="badge">{r.badge}</span>
+          </header>
+          <div class="comment__body prose"><p>{r.body}</p></div>
+        </article>
+      ))}
+
+      <MergeBox cv={cv} ui={ui} pdfHref={pdfHref} />
+    </div>
+    <Sidebar cv={cv} ui={ui} />
+  </div>
+</section>
