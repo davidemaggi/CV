@@ -51,6 +51,23 @@ const en = {
   close: 'Close',
   printFooter: 'Web version with fewer page breaks',
   avatarAlt: 'Photo of Davide Maggi',
+  // Print/PDF: standard headings an ATS recognizes. The git flavor goes next to them, never in place of them.
+  ats: {
+    summary: 'Summary',
+    experience: 'Experience',
+    skills: 'Skills',
+    certifications: 'Certifications',
+    projects: 'Open source projects',
+    languages: 'Languages',
+    interests: 'Interests',
+    present: 'Present',
+    stack: 'Stack',
+    newFiles: (n: number) => `+${n} new files`,
+    skillLabels: {
+      people: 'Leadership', delivery: 'Delivery', architecture: 'Architecture', cloud: 'Cloud and infrastructure',
+      backend: 'Back end', frontend: 'Front end', data: 'Data', quality: 'Quality', ai: 'AI',
+    } as Record<string, string>,
+  },
 }
 
 export type Ui = typeof en
@@ -106,6 +123,22 @@ const it: Ui = {
   close: 'Chiudi',
   printFooter: 'Versione web, con meno salti pagina',
   avatarAlt: 'Foto di Davide Maggi',
+  ats: {
+    summary: 'Profilo',
+    experience: 'Esperienza',
+    skills: 'Competenze',
+    certifications: 'Certificazioni',
+    projects: 'Progetti open source',
+    languages: 'Lingue',
+    interests: 'Interessi',
+    present: 'Presente',
+    stack: 'Stack',
+    newFiles: (n: number) => `+${n} file nuovi`,
+    skillLabels: {
+      people: 'Leadership', delivery: 'Delivery', architecture: 'Architettura', cloud: 'Cloud e infrastruttura',
+      backend: 'Back end', frontend: 'Front end', data: 'Dati', quality: 'Qualità', ai: 'AI',
+    },
+  },
 }
 
 export const UI: Record<Locale, Ui> = { en, it }

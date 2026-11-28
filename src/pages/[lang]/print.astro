@@ -1,10 +1,12 @@
 ---
-// A4 print view of the same pull request. It is the source of the PDFs, and it stays plain HTML text so ATS can read it.
+// A4 print view, the source of the PDFs. Built for ATS first:
+// one column, standard section headings, "role, company, dates" order, numeric dates, plain-text contacts.
+// The pull request concept stays as decoration next to that structure, never in place of it.
 import Base from '../../layouts/Base.astro'
 import Icon from '../../components/Icon.astro'
 import { LOCALES, getCv, type Locale } from '../../data'
 import { UI } from '../../i18n/ui'
-import { currentMonth, formatDuration, formatMonth, formatPeriod, monthsBetween } from '../../lib/format'
+import { currentMonth, formatDuration, formatMonthNumeric, monthsBetween } from '../../lib/format'
 import '../../styles/print.css'
 
 export function getStaticPaths() {
@@ -14,95 +16,92 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale
 const cv = getCv(locale)
 const ui = UI[locale]
+const ats = ui.ats
 const base = import.meta.env.BASE_URL
 const webUrl = new URL(`${base}${locale}/`, Astro.site)
 const webLabel = webUrl.host + webUrl.pathname.replace(/\/$/, '')
-const first = cv.commits[cv.commits.length - 1]
-const years = Math.floor(monthsBetween(first.start, currentMonth()) / 12)
 const totalChecks = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
-const adds = cv.files.reduce((n, f) => n + f.additions, 0)
-const dels = cv.files.reduce((n, f) => n + f.deletions, 0)
-const [titleType, ...titleRest] = cv.pr.title.split(' ')
+const skills = cv.files.filter((f) => f.id in ats.skillLabels)
+const adds = skills.reduce((n, f) => n + f.additions, 0)
+const dels = skills.reduce((n, f) => n + f.deletions, 0)
 const author = cv.reviews.find((r) => r.author === 'davidemaggi')
+const period = (start: string, end: string | null) =>
+  `${formatMonthNumeric(start)} - ${end ? formatMonthNumeric(end) : ats.present}`
+const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
 ---
 <Base locale={locale} title={cv.meta.title} description={cv.meta.description} print>
   <div class="p-sheet">
     <header class="p-band">
       <div class="p-band__text">
-        <p class="p-type">{titleType}</p>
-        <h1 class="p-title">{titleRest.join(' ')} <span class="p-num">#{cv.pr.number}</span></h1>
+        <h1 class="p-name">{cv.person.name}</h1>
+        <p class="p-role">{cv.person.role}</p>
         <p class="p-sentence">
-          <span class="p-status"><Icon name="pr" size={11} />{ui.open}</span>
-          <strong>davidemaggi</strong> {ui.wantsToMerge(cv.commits.length)} <code>{cv.pr.target}</code> {ui.from} <code>{cv.pr.branch}</code>
+          <span class="p-status"><Icon name="pr" size={10} />{ui.open}</span>
+          <span class="p-pr">{cv.pr.title} #{cv.pr.number}</span>
+          davidemaggi {ui.wantsToMerge(cv.commits.length)} <code>{cv.pr.target}</code>
         </p>
       </div>
       <img class="p-avatar" src={`${base}${cv.person.avatar}`} alt={ui.avatarAlt} width="96" height="96" />
     </header>
 
-    <section class="p-who" aria-label={ui.sidebar.contact}>
-      <div>
-        <p class="p-role">{cv.person.role}</p>
-        <p class="p-muted"><Icon name="pin" size={11} />{cv.person.location}</p>
-      </div>
-      <ul class="p-contacts">
-        <li><Icon name="mail" size={11} /><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></li>
-        {cv.person.links.map((l) => (
-          <li><Icon name="link" size={11} /><a href={l.href}>{l.href.replace(/^https:\/\/(www\.)?/, '')}</a></li>
-        ))}
-      </ul>
-      <ul class="p-diffstat">
-        <li><span class="p-plus">+{years}</span> {ui.diffYears}</li>
-        <li><Icon name="check" size={11} class="p-ok" />{totalChecks} {ui.diffChecks}</li>
-        <li><Icon name="filePlus" size={11} />{cv.projects.length} {ui.diffProjects}</li>
-      </ul>
-    </section>
+    <p class="p-contact">
+      <span>{cv.person.location}</span>
+      <span><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></span>
+      {cv.person.links.map((l) => <span><a href={l.href}>{bare(l.href)}</a></span>)}
+    </p>
 
     <section class="p-section">
-      <h2 class="p-h"><Icon name="chat" size={12} />{ui.descriptionLabel}</h2>
+      <h2 class="p-h">{ats.summary}<span class="p-git">README.md</span></h2>
       <div class="p-summary">
         {cv.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     <section class="p-section">
-      <h2 class="p-h"><Icon name="commit" size={12} />{ui.commitsTitle(cv.commits.length)}</h2>
-      <ol class="p-commits">
+      <h2 class="p-h">{ats.experience}<span class="p-git">git log · {ui.commitsTitle(cv.commits.length)}</span></h2>
+      <div class="p-jobs">
         {cv.commits.map((c) => (
-          <li class="p-commit">
-            <div class="p-commit__head">
-              <div>
-                <h3 class="p-commit__msg">{c.message}</h3>
-                <p class="p-commit__who"><strong>{c.role}</strong> · {c.company}{c.client && <> · {ui.client}: {c.client}</>}</p>
-              </div>
-              <p class="p-commit__meta">
-                <code class="p-sha">{c.sha}</code>
-                <span>{formatPeriod(c.start, c.end, locale)}</span>
-                <span class="p-muted">{formatDuration(monthsBetween(c.start, c.end ?? currentMonth()), locale)}</span>
-              </p>
+          <article class="p-job">
+            <div class="p-job__head">
+              <h3 class="p-job__title"><strong>{c.role}</strong>, {c.company}</h3>
+              <p class="p-job__dates">{period(c.start, c.end)}</p>
             </div>
-            <p class="p-commit__body">{c.body}</p>
-            <p class="p-diff">
-              {c.added.map((a) => <span class="p-diff__add">+ {a}</span>)}
-              {c.removed.map((r) => <span class="p-diff__del">− {r}</span>)}
+            <p class="p-job__sub">
+              {c.client && <span>{ui.client}: {c.client}</span>}
+              <span class="p-muted">{formatDuration(monthsBetween(c.start, c.end ?? currentMonth()), locale)}</span>
+              <span class="p-commit"><code class="p-sha">{c.sha}</code> {c.message}</span>
             </p>
-            <p class="p-stack">{c.stack.join(' · ')}</p>
-          </li>
+            <p class="p-job__body">{c.body}</p>
+            {(c.added.length > 0 || c.removed.length > 0) && (
+              <ul class="p-diff">
+                {c.added.map((a) => <li class="p-diff__add">+ {a}</li>)}
+                {c.removed.map((r) => <li class="p-diff__del">- {r}</li>)}
+              </ul>
+            )}
+            <p class="p-stack"><span class="p-label">{ats.stack}:</span> {c.stack.join(', ')}</p>
+          </article>
         ))}
-      </ol>
+      </div>
     </section>
 
-    <section class="p-section p-checks-section">
-      <h2 class="p-h"><Icon name="check" size={12} class="p-ok" />{ui.checksTitle(totalChecks)}</h2>
-      <div class="p-checks">
+    <section class="p-section">
+      <h2 class="p-h">{ats.skills}<span class="p-git">git diff --stat · <span class="p-plus">+{adds}</span> <span class="p-minus">-{dels}</span></span></h2>
+      <ul class="p-lines">
+        {skills.map((f) => (
+          <li><span class="p-label">{ats.skillLabels[f.id]}:</span> {f.note}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="p-section">
+      <h2 class="p-h">{ats.certifications}<span class="p-git"><Icon name="check" size={10} class="p-ok" />{totalChecks}/{totalChecks} {ui.diffChecks}</span></h2>
+      <div class="p-certs">
         {cv.checkGroups.map((g) => (
           <div class="p-group">
-            <h3 class="p-group__h">{g.label} <span class="p-muted">{g.checks.length}</span></h3>
-            <ul>
+            <h3 class="p-group__h">{g.label}</h3>
+            <ul class="p-lines">
               {g.checks.map((ch) => (
-                <li class="p-check">
-                  <Icon name="check" size={10} class="p-ok" />
-                  <span><span class="p-check__name">{ch.name}</span> <span class="p-muted">{ch.issuer}, {formatMonth(ch.date, locale)}</span></span>
-                </li>
+                <li>{ch.name}, {ch.issuer}, {formatMonthNumeric(ch.date)}</li>
               ))}
             </ul>
           </div>
@@ -110,51 +109,32 @@ const author = cv.reviews.find((r) => r.author === 'davidemaggi')
       </div>
     </section>
 
-    <div class="p-cols">
-      <section class="p-section">
-        <h2 class="p-h"><Icon name="file" size={12} />{ui.filesTitle} <span class="p-h__stat"><span class="p-plus">+{adds}</span> <span class="p-minus">−{dels}</span></span></h2>
-        <ul class="p-files">
-          {cv.files.map((f) => (
-            <li class="p-file">
-              <code class="p-file__path">{f.path}</code>
-              <span class="p-file__note">{f.note}</span>
-              <span class="p-file__stat"><span class="p-plus">+{f.additions}</span> <span class="p-minus">−{f.deletions}</span></span>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section class="p-section">
+      <h2 class="p-h">{ats.projects}<span class="p-git">{ats.newFiles(cv.projects.length)}</span></h2>
+      <ul class="p-lines">
+        {cv.projects.map((p) => (
+          <li>
+            <span class="p-label">{p.name}:</span> {p.tagline} <span class="p-muted">{p.stack.join(', ')}.</span>{' '}
+            <a href={`https://github.com/${p.repo}`}>github.com/{p.repo}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-      <div>
-        <section class="p-section">
-          <h2 class="p-h"><Icon name="filePlus" size={12} />{ui.projectsTitle}</h2>
-          <ul class="p-projects">
-            {cv.projects.map((p) => (
-              <li>
-                <a class="p-project__name" href={`https://github.com/${p.repo}`}><code>+ {p.name.toLowerCase()}/</code></a>
-                <span>{p.tagline}</span>
-                <span class="p-muted p-project__stack">{p.stack.join(' · ')} · <a href={`https://github.com/${p.repo}`}>github.com/{p.repo}</a></span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section class="p-section">
-          <h2 class="p-h"><Icon name="globe" size={12} />{ui.sidebar.languages}</h2>
-          <p class="p-langs">{cv.person.languages.join(' · ')}</p>
-        </section>
-      </div>
-    </div>
+    <section class="p-section">
+      <h2 class="p-h">{ats.languages}</h2>
+      <p>{cv.person.languages.join(', ')}</p>
+    </section>
 
     {author && (
-      <section class="p-section p-comment">
-        <h2 class="p-h"><img class="p-avatar--xs" src={`${base}${cv.person.avatar}`} alt="" width="16" height="16" /><strong>davidemaggi</strong>&nbsp;<span class="p-muted">{ui.commented}</span></h2>
-        <p>{author.body}</p>
+      <section class="p-section">
+        <h2 class="p-h">{ats.interests}<span class="p-git">davidemaggi {ui.commented}</span></h2>
+        <p class="p-ink2">{author.body}</p>
       </section>
     )}
 
     <footer class="p-foot">
-      <span>{cv.person.name} · {cv.person.email}</span>
-      <span>{ui.printFooter}: <a href={webUrl.href}>{webLabel}</a></span>
+      {ui.printFooter}: <a href={webUrl.href}>{webLabel}</a>
     </footer>
   </div>
 </Base>

@@ -12,6 +12,12 @@ export function formatMonth(ym: string, locale: Locale): string {
   return `${MONTHS[locale][m - 1]} ${y}`
 }
 
+/** '2022-06' -> '06/2022'. Numeric, so an ATS parses it in any language. */
+export function formatMonthNumeric(ym: string): string {
+  const [y, m] = ym.split('-')
+  return `${m}/${y}`
+}
+
 export function formatPeriod(start: string, end: string | null, locale: Locale): string {
   return `${formatMonth(start, locale)} → ${end ? formatMonth(end, locale) : NOW[locale]}`
 }

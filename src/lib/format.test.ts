@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { formatMonth, formatPeriod, monthsBetween, formatDuration } from './format'
+import { formatMonth, formatMonthNumeric, formatPeriod, monthsBetween, formatDuration } from './format'
 
 describe('format', () => {
   it('formats a month per locale', () => {
     expect(formatMonth('2022-06', 'en')).toBe('Jun 2022')
     expect(formatMonth('2022-06', 'it')).toBe('giu 2022')
+  })
+  it('formats numeric months for ATS', () => {
+    expect(formatMonthNumeric('2022-06')).toBe('06/2022')
+    expect(formatMonthNumeric('2006-12')).toBe('12/2006')
   })
   it('formats ongoing periods', () => {
     expect(formatPeriod('2022-06', null, 'en')).toBe('Jun 2022 → now')

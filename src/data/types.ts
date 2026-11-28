@@ -34,6 +34,7 @@ export interface CheckGroup {
 }
 
 export interface FileChange {
+  id: string
   path: string
   additions: number
   deletions: number
