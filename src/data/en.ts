@@ -36,7 +36,7 @@ const en: LocaleText = {
         'Lead about 10 engineers directly and coordinate around 30 across partner teams, owning hiring, goals, performance reviews and career growth.',
         'Hired and onboarded 6 engineers and built the review and growth paths the team runs on today.',
         'Took the platform from a blank page to a pilot live at 5 customer plants, designed to scale to every plant that runs the client\'s packaging lines.',
-        'Moved the team to a two-week release cycle and own the roadmap and resource plan with the client\'s stakeholders.',
+        'Ship a release every 3 or 4 days on a platform in full development, while long-term features move forward in parallel; I own the roadmap and resource plan with the client\'s stakeholders.',
         'Designed the architecture: microservices, micro-frontends and event-driven integration, cloud native on Kubernetes and Azure.',
       ],
       added: ['a team to grow', 'stakeholders to keep aligned', 'the roadmap'],

@@ -36,7 +36,7 @@ const it: LocaleText = {
         'Guido una decina di ingegneri in modo diretto e ne coordino una trentina tra i team partner: selezione, obiettivi, valutazioni e crescita sono responsabilità mia.',
         'Ho selezionato e inserito 6 ingegneri e costruito i percorsi di valutazione e crescita che il team usa oggi.',
         'Ho portato la piattaforma dal foglio bianco a un pilota attivo in 5 stabilimenti di clienti, pensata per scalare su ogni impianto con le linee di confezionamento del cliente.',
-        'Ho portato il team a rilasciare ogni due settimane e gestisco roadmap e piano delle risorse con gli stakeholder del cliente.',
+        'Rilasciamo ogni 3 o 4 giorni su una piattaforma in pieno sviluppo, mentre in parallelo portiamo avanti le feature di lungo periodo; roadmap e piano delle risorse li gestisco io con gli stakeholder del cliente.',
         'Ho progettato l\'architettura: microservizi, micro-frontend e integrazione a eventi, cloud native su Kubernetes e Azure.',
       ],
       added: ['un team da far crescere', 'stakeholder da tenere allineati', 'la roadmap'],
