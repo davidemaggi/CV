@@ -11,7 +11,7 @@ const en: LocaleText = {
   education: 'High school diploma in Accounting and Computer Programming (Ragioniere Programmatore), ITC Fortunio Liceti, Rapallo, 2006',
   prTitle: 'feat: hire Davide Maggi',
   summary: [
-    'Engineering manager with 20+ years in software. At Accenture Industry X I lead about ten engineers directly, out of around thirty people in total once you count the cross-team work, on a quality management platform for Tetra Pak. Most of my week goes to people and delivery: hiring, goals, performance reviews, career paths, the roadmap and stakeholders agreed on what ships next.',
+    'Engineering manager with 20+ years in software. At Accenture Industry X I lead about ten engineers directly, out of around thirty people in total once you count the cross-team work, on a quality management platform for Tetra Pak. Most of my week goes to people and delivery: hiring, goals, performance reviews, career paths, the roadmap and keeping stakeholders aligned on what ships next.',
     'I got here the long way. I started out writing code, then built and ran a QA department, then moved into architecture and tech lead roles for travel and cruise companies like Carnival, MSC, GNV and Alpitour. I designed the architecture my team works on today (microservices, micro-frontends and events on Kubernetes and Azure), so when a technical call gets hard I can make it, or at least ask the right question.',
     "Off the clock I still ship: five open source projects so far, from a Kubernetes port-forward manager to a self-hosted certificate authority. It keeps my code reviews honest.",
   ],
@@ -63,7 +63,7 @@ const en: LocaleText = {
       highlights: [
         'Led the platform from initial design to a pilot deployment at 5 customer plants, designed to scale to every plant running Tetra Pak packaging lines.',
         'Set the technical strategy and architecture: microservices, micro-frontends and event-driven integration, cloud-native on Kubernetes and Azure, delivered through CI/CD pipelines.',
-        'Release every 3 or 4 days on a platform in active development, with long-term features running in parallel.',
+        'Established a release cadence of every 3 or 4 days while supporting long-term feature development.',
       ],
       client: 'Tetra Pak',
       added: ['an architecture from scratch', 'the roadmap'],
@@ -127,8 +127,8 @@ const en: LocaleText = {
   },
   files: {
     people: 'engineering management, performance management, talent development, hiring, mentoring',
-    delivery: 'stakeholder management, resource management, roadmap planning, SDLC, cross-functional leadership, Agile, Scrum',
-    architecture: 'technical strategy, technical governance, distributed systems, microservices, micro-frontends, event-driven architecture, cloud-native architecture, domain-driven design (DDD), CQRS, event sourcing, API design',
+    delivery: 'stakeholder management, resource management, roadmap planning, Software Development Life Cycle (SDLC), cross-functional leadership, Agile, Scrum',
+    architecture: 'technical strategy, technical governance, distributed systems, microservices, micro-frontends, event-driven architecture, cloud-native architecture, domain-driven design (DDD), Command Query Responsibility Segregation (CQRS), event sourcing, API design',
     cloud: 'Kubernetes, OpenShift, Azure, AWS, GCP, CI/CD, DevOps',
     backend: '.NET, Java, Spring, Node.js',
     frontend: 'React, Angular, Electron',

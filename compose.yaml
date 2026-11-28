@@ -1,0 +1,25 @@
+# Runs the CV from the image published on GHCR.
+#   docker compose up -d        -> http://localhost:8080/
+#   docker compose pull && docker compose up -d   to update to the latest image
+# Put HTTPS for cv.davidemaggi.dev in front of it with your reverse proxy (Caddy, Traefik, nginx...).
+services:
+  cv:
+    image: ghcr.io/davidemaggi/cv:${CV_TAG:-latest}
+    container_name: cv
+    restart: unless-stopped
+    ports:
+      - "${CV_PORT:-8080}:8080"
+    # Static files only: the container needs no write access except nginx's temp files.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

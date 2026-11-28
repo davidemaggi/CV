@@ -11,7 +11,7 @@ const it: LocaleText = {
   education: 'Diploma di Ragioniere Programmatore, ITC Fortunio Liceti, Rapallo, 2006',
   prTitle: 'feat: assumere Davide Maggi',
   summary: [
-    'Engineering manager con più di 20 anni nel software. In Accenture Industry X guido una decina di ingegneri in modo diretto, su una trentina di persone in tutto se conto le attività con gli altri team, su una piattaforma per la gestione della qualità per Tetra Pak. Gran parte della mia settimana va a persone e delivery: selezione, obiettivi, valutazioni, percorsi di crescita, roadmap e stakeholder d\'accordo su cosa esce dopo.',
+    'Engineering manager con più di 20 anni nel software. In Accenture Industry X guido una decina di ingegneri in modo diretto, su una trentina di persone in tutto se conto le attività con gli altri team, su una piattaforma per la gestione della qualità per Tetra Pak. Gran parte della mia settimana va a persone e delivery: selezione, obiettivi, valutazioni, percorsi di crescita, roadmap e stakeholder allineati su cosa esce dopo.',
     'Ci sono arrivato dalla strada lunga. Ho cominciato scrivendo codice, poi ho creato e guidato un reparto QA, poi sono passato a ruoli da architetto e tech lead per aziende del turismo e delle crociere come Carnival, MSC, GNV e Alpitour. L\'architettura su cui lavora oggi il mio team l\'ho disegnata io (microservizi, micro-frontend ed eventi su Kubernetes e Azure), quindi quando c\'è una scelta tecnica difficile la so prendere, o almeno so fare la domanda giusta.',
     'Fuori orario continuo a rilasciare: cinque progetti open source finora, da un gestore di port-forward per Kubernetes a una certificate authority self-hosted. Mi tiene onesto quando faccio le code review.',
   ],
@@ -63,7 +63,7 @@ const it: LocaleText = {
       highlights: [
         'Ho guidato la piattaforma dalla progettazione iniziale al deployment pilota in 5 stabilimenti di clienti, pensata per scalare su ogni impianto con linee di confezionamento Tetra Pak.',
         'Ho definito strategia tecnica e architettura: microservizi, micro-frontend e integrazione event-driven, cloud-native su Kubernetes e Azure, con pipeline CI/CD.',
-        'Rilasci ogni 3 o 4 giorni su una piattaforma in pieno sviluppo, con le feature di lungo periodo portate avanti in parallelo.',
+        'Ho impostato una cadenza di rilascio ogni 3 o 4 giorni, portando avanti in parallelo lo sviluppo delle feature di lungo periodo.',
       ],
       client: 'Tetra Pak',
       added: ['un\'architettura da zero', 'la roadmap'],
@@ -127,8 +127,8 @@ const it: LocaleText = {
   },
   files: {
     people: 'engineering management, performance management, sviluppo dei talenti, selezione, mentoring',
-    delivery: 'stakeholder management, gestione delle risorse, pianificazione della roadmap, SDLC, leadership cross-funzionale, Agile, Scrum',
-    architecture: 'strategia tecnica, technical governance, sistemi distribuiti, microservizi, micro-frontend, architetture event-driven, architettura cloud-native, domain-driven design (DDD), CQRS, event sourcing, API design',
+    delivery: 'stakeholder management, gestione delle risorse, pianificazione della roadmap, Software Development Life Cycle (SDLC), leadership cross-funzionale, Agile, Scrum',
+    architecture: 'strategia tecnica, technical governance, sistemi distribuiti, microservizi, micro-frontend, architetture event-driven, architettura cloud-native, domain-driven design (DDD), Command Query Responsibility Segregation (CQRS), event sourcing, API design',
     cloud: 'Kubernetes, OpenShift, Azure, AWS, GCP, CI/CD, DevOps',
     backend: '.NET, Java, Spring, Node.js',
     frontend: 'React, Angular, Electron',

@@ -56,6 +56,15 @@ docker run --rm -p 8080:8080 cv   # http://localhost:8080/
 
 Every push to `main` (and every `v*` tag) runs `.github/workflows/docker.yml`, which builds the image and pushes it to `ghcr.io/<owner>/<repo>` with the `latest`, `sha-<commit>` and, for tags, version tags. To build for another URL, set the repository variable `SITE_URL` (Settings, Secrets and variables, Actions, Variables). The package starts out private on GHCR: make it public from its settings page if the server should pull it without logging in.
 
+On the server, `compose.yaml` runs the published image (read-only container, healthcheck, restart on failure):
+
+```sh
+docker compose up -d                          # http://localhost:8080/
+docker compose pull && docker compose up -d   # update to the latest image
+```
+
+`CV_TAG` picks a version (for example `CV_TAG=1.0.0`), `CV_PORT` changes the host port. HTTPS for `cv.davidemaggi.dev` goes in your reverse proxy.
+
 To push by hand instead:
 
 ```sh
