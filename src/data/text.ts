@@ -7,10 +7,11 @@ export interface LocaleText {
   role: string
   location: string
   languages: string[]
+  education: string
   prTitle: string
   summary: string[]
   reviews: Review[]
-  commits: Record<CommitId, { message: string; role: string; body: string; added: string[]; removed: string[]; client?: string }>
+  commits: Record<CommitId, { message: string; role: string; body: string; highlights: string[]; added: string[]; removed: string[]; client?: string }>
   checkGroups: Record<CheckGroupId, string>
   files: Record<FileId, string>
   projects: Record<ProjectId, string>

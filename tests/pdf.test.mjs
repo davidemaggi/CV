@@ -1,4 +1,4 @@
-// Checks the generated PDFs: A4, two pages at most, and readable by an ATS.
+// Checks the generated PDFs, both editions (pull request and plain ATS): A4, two pages at most, and readable by an ATS.
 // Everything here runs on the text a parser would extract: section headings alone on their line,
 // "role, dates, company" for each job, no git decoration in the text stream, and no Type 3 fonts.
 import { test } from 'node:test'
@@ -8,11 +8,11 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 const EXPECT = {
   en: {
-    headings: ['Summary', 'Experience', 'Skills', 'Certifications', 'Open source projects', 'Languages', 'Interests'],
+    headings: ['Summary', 'Experience', 'Skills', 'Education', 'Certifications & Professional Development', 'Open source projects', 'Languages', 'Interests'],
     present: 'Present',
   },
   it: {
-    headings: ['Profilo', 'Esperienza', 'Competenze', 'Certificazioni', 'Progetti open source', 'Lingue', 'Interessi'],
+    headings: ['Profilo', 'Esperienza', 'Competenze', 'Istruzione', 'Certificazioni e formazione', 'Progetti open source', 'Lingue', 'Interessi'],
     present: 'Presente',
   },
 }
@@ -20,8 +20,11 @@ const EXPECT = {
 // Strings that belong to the pull request decoration. They are drawn as vector shapes, so they must not be extractable.
 const DECORATION = [/README\.md/, /git log/, /git diff/, /checks? (passed|superati)/, /feat:/, /feat\(/, /a22c0de/, /e20j4va/, /#1987/, /commented|ha commentato/, /new files|file nuovi/]
 
-async function load(lang) {
-  const data = new Uint8Array(await readFile(`dist/davide-maggi-cv-${lang}.pdf`))
+// Minor certifications stay on the web only.
+const MINOR = [/Fundamentals of Digital Marketing/, /Big Data Foundations/, /TestComplete/, /ISTQB Foundation/, /Graph Developer, Associate/, /Nexi Dev Training/]
+
+async function load(file) {
+  const data = new Uint8Array(await readFile(`dist/${file}`))
   return { data, pdf: await getDocument({ data: data.slice(), useSystemFonts: true }).promise }
 }
 
@@ -50,9 +53,10 @@ function lines(items) {
     .map((r) => r.parts.sort((a, b) => a.transform[4] - b.transform[4]).map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim())
 }
 
-for (const lang of ['it', 'en']) {
-  test(`davide-maggi-cv-${lang}.pdf`, async () => {
-    const { data, pdf } = await load(lang)
+for (const lang of ['it', 'en']) for (const suffix of ['', '-ats']) {
+  const file = `davide-maggi-cv-${lang}${suffix}.pdf`
+  test(file, async () => {
+    const { data, pdf } = await load(file)
     const ps = await pages(pdf)
     assert.ok(ps.length >= 1 && ps.length <= 2, `expected 1-2 pages, got ${ps.length}`)
     for (const p of ps) assert.ok(Math.abs(p.width - 595) < 2 && Math.abs(p.height - 842) < 2, `not A4: ${p.width}x${p.height}`)
@@ -99,6 +103,8 @@ for (const lang of ['it', 'en']) {
     job('Head of Java Development', '04/2020 - 05/2022', 'Engineering S.p.A.')
 
     for (const d of DECORATION) assert.doesNotMatch(text, d)
+    for (const m of MINOR) assert.doesNotMatch(text, m)
+    assert.match(text, /Professional Scrum Master/)
     assert.doesNotMatch(text, /→/)
   })
 }

@@ -65,41 +65,44 @@ export const COMMITS = [
   },
 ] as const
 
-export const CHECKS: Record<string, { name: string; issuer: string; date: string }[]> = {
+// kind: 'cert' is an exam-based certification, 'course' is training. minor: kept on the web, left out of the PDFs.
+type CheckFact = { name: string; issuer: string; date: string; kind: 'cert' | 'course'; minor?: boolean }
+
+export const CHECKS: Record<string, CheckFact[]> = {
   leadership: [
-    { name: 'People Leadership', issuer: 'Accenture', date: '2024-10' },
-    { name: 'Professional Scrum Master I (PSM I)', issuer: 'Scrum.org', date: '2019-07' },
-    { name: 'Project Management Program', issuer: 'IBMI', date: '2020-05' },
-    { name: 'EF SET English 92/100 (C2 Proficient)', issuer: 'EF SET', date: '2020-05' },
-    { name: 'Digital Technologies and the Future of Manufacturing', issuer: 'University of Michigan', date: '2022-05' },
-    { name: 'Industrial IoT on Google Cloud', issuer: 'Google', date: '2022-04' },
-    { name: 'Nexi Dev Training Program', issuer: 'Nexi', date: '2020-06' },
-    { name: 'Fundamentals of Digital Marketing', issuer: 'Google', date: '2020-04' },
-    { name: 'Maritime Logistics and Supply Chain Management', issuer: 'TH Lübeck', date: '2017-06' },
+    { name: 'People Leadership', issuer: 'Accenture', date: '2024-10', kind: 'course' },
+    { name: 'Professional Scrum Master I (PSM I)', issuer: 'Scrum.org', date: '2019-07', kind: 'cert' },
+    { name: 'Project Management Program', issuer: 'IBMI', date: '2020-05', kind: 'course' },
+    { name: 'EF SET English 92/100 (C2 Proficient)', issuer: 'EF SET', date: '2020-05', kind: 'cert' },
+    { name: 'Digital Technologies and the Future of Manufacturing', issuer: 'University of Michigan', date: '2022-05', kind: 'course' },
+    { name: 'Industrial IoT on Google Cloud', issuer: 'Google', date: '2022-04', kind: 'course' },
+    { name: 'Nexi Dev Training Program', issuer: 'Nexi', date: '2020-06', kind: 'course', minor: true },
+    { name: 'Fundamentals of Digital Marketing', issuer: 'Google', date: '2020-04', kind: 'course', minor: true },
+    { name: 'Maritime Logistics and Supply Chain Management', issuer: 'TH Lübeck', date: '2017-06', kind: 'course' },
   ],
   ai: [
-    { name: 'Reinvention with Agentic AI', issuer: 'Accenture', date: '2025-12' },
-    { name: 'Agentic AI Nanodegree', issuer: 'Udacity', date: '2025-11' },
-    { name: 'Azure AI Fundamentals', issuer: 'Microsoft', date: '2024-12' },
-    { name: 'Machine Learning with TensorFlow on GCP', issuer: 'Google', date: '2020-06' },
-    { name: 'Machine Learning for Business Professionals', issuer: 'Google', date: '2020-04' },
-    { name: 'Big Data Foundations, Level 2', issuer: 'IBM', date: '2017-05' },
+    { name: 'Reinvention with Agentic AI', issuer: 'Accenture', date: '2025-12', kind: 'course' },
+    { name: 'Agentic AI Nanodegree', issuer: 'Udacity', date: '2025-11', kind: 'course' },
+    { name: 'Azure AI Fundamentals', issuer: 'Microsoft', date: '2024-12', kind: 'cert' },
+    { name: 'Machine Learning with TensorFlow on GCP', issuer: 'Google', date: '2020-06', kind: 'course' },
+    { name: 'Machine Learning for Business Professionals', issuer: 'Google', date: '2020-04', kind: 'course' },
+    { name: 'Big Data Foundations, Level 2', issuer: 'IBM', date: '2017-05', kind: 'course', minor: true },
   ],
   testing: [
-    { name: 'ISTQB Advanced, Test Automation Engineer', issuer: 'ISTQB', date: '2017-07' },
-    { name: 'TestComplete Graduate', issuer: 'SmartBear', date: '2017-05' },
-    { name: 'ISTQB Foundation Level', issuer: 'ISTQB', date: '2016-04' },
+    { name: 'ISTQB Advanced, Test Automation Engineer', issuer: 'ISTQB', date: '2017-07', kind: 'cert' },
+    { name: 'TestComplete Graduate', issuer: 'SmartBear', date: '2017-05', kind: 'cert', minor: true },
+    { name: 'ISTQB Foundation Level', issuer: 'ISTQB', date: '2016-04', kind: 'cert', minor: true },
   ],
   cloud: [
-    { name: 'AWS Learning: Architecting', issuer: 'AWS', date: '2023-03' },
-    { name: 'GCP Developer Enablement Program', issuer: 'Google', date: '2020-06' },
+    { name: 'AWS Learning: Architecting', issuer: 'AWS', date: '2023-03', kind: 'course' },
+    { name: 'GCP Developer Enablement Program', issuer: 'Google', date: '2020-06', kind: 'course' },
   ],
   data: [
-    { name: 'Graph Developer, Professional', issuer: 'Apollo GraphQL', date: '2023-05' },
-    { name: 'Graph Developer, Associate', issuer: 'Apollo GraphQL', date: '2023-05' },
-    { name: 'Redis Certified Developer', issuer: 'Redis', date: '2022-03' },
-    { name: 'Couchbase Certified Associate Architect', issuer: 'Couchbase', date: '2021-03' },
-    { name: 'MongoDB Certification', issuer: 'MongoDB', date: '2018-09' },
+    { name: 'Graph Developer, Professional', issuer: 'Apollo GraphQL', date: '2023-05', kind: 'cert' },
+    { name: 'Graph Developer, Associate', issuer: 'Apollo GraphQL', date: '2023-05', kind: 'cert', minor: true },
+    { name: 'Redis Certified Developer', issuer: 'Redis', date: '2022-03', kind: 'cert' },
+    { name: 'Couchbase Certified Associate Architect', issuer: 'Couchbase', date: '2021-03', kind: 'cert' },
+    { name: 'MongoDB Certification', issuer: 'MongoDB', date: '2018-09', kind: 'cert' },
   ],
 }
 

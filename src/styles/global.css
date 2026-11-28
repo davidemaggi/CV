@@ -307,6 +307,8 @@ html:not(.js) .panel + .panel { padding-top: 4rem; }
 .sha { padding: 0.12rem 0.45rem; border-radius: var(--r-sm); background: var(--sunk); border: 1px solid var(--line); color: var(--violet); font-size: 0.8rem; }
 .commit__when { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; }
 .commit__body { margin-top: 0.9rem; max-width: 75ch; color: var(--ink-2); }
+.commit__wins { margin: 0.7rem 0 0; padding-left: 1.1rem; max-width: 75ch; display: grid; gap: 0.3rem; color: var(--ink-2); list-style: disc; }
+.commit__wins li::marker { color: var(--violet-500); }
 .diff { margin: 1rem 0 0; display: grid; border-radius: var(--r-sm); overflow: hidden; border: 1px solid var(--line); font-size: 0.85rem; line-height: 1.5; white-space: pre-wrap; }
 .diff span { padding: 0.18rem 0.8rem; }
 .diff__add { background: var(--green-bg); color: var(--green); }

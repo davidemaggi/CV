@@ -19,6 +19,10 @@ const { cv, ui } = Astro.props
     <ul class="side__list">{cv.person.languages.map((l) => <li>{l}</li>)}</ul>
   </section>
   <section class="side">
+    <h2 class="side__h">{ui.sidebar.education}</h2>
+    <p class="side__list">{cv.person.education}</p>
+  </section>
+  <section class="side">
     <h2 class="side__h">{ui.sidebar.contact}</h2>
     <ul class="side__list side__links">
       <li><a href={`mailto:${cv.person.email}`}><Icon name="mail" />{cv.person.email}</a></li>

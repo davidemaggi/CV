@@ -22,6 +22,7 @@ const en = {
     location: 'Based in',
     contact: 'Contact',
     phone: 'Phone',
+    education: 'Education',
   },
   labels: ['management', 'system-architecture', 'delivery', 'kubernetes', '.net', 'java', 'agentic-ai'],
   merge: {
@@ -56,7 +57,10 @@ const en = {
     summary: 'Summary',
     experience: 'Experience',
     skills: 'Skills',
-    certifications: 'Certifications',
+    certifications: 'Certifications & Professional Development',
+    certs: 'Certifications',
+    courses: 'Courses & training',
+    education: 'Education',
     projects: 'Open source projects',
     languages: 'Languages',
     interests: 'Interests',
@@ -65,8 +69,9 @@ const en = {
     unit: 'Business unit',
     newFiles: (n: number) => `+${n} new files`,
     skillLabels: {
-      people: 'Leadership', delivery: 'Delivery', architecture: 'Architecture', cloud: 'Cloud and infrastructure',
-      backend: 'Back end', frontend: 'Front end', data: 'Data', quality: 'Quality', ai: 'AI',
+      people: 'People management', delivery: 'Delivery & stakeholders', architecture: 'Software architecture',
+      cloud: 'Cloud & infrastructure', backend: 'Back end', frontend: 'Front end', data: 'Data', quality: 'Quality',
+      ai: 'AI engineering',
     } as Record<string, string>,
   },
 }
@@ -95,6 +100,7 @@ const it: Ui = {
     location: 'Vivo a',
     contact: 'Contatti',
     phone: 'Telefono',
+    education: 'Istruzione',
   },
   labels: ['management', 'system-architecture', 'delivery', 'kubernetes', '.net', 'java', 'agentic-ai'],
   merge: {
@@ -128,7 +134,10 @@ const it: Ui = {
     summary: 'Profilo',
     experience: 'Esperienza',
     skills: 'Competenze',
-    certifications: 'Certificazioni',
+    certifications: 'Certificazioni e formazione',
+    certs: 'Certificazioni',
+    courses: 'Corsi e formazione',
+    education: 'Istruzione',
     projects: 'Progetti open source',
     languages: 'Lingue',
     interests: 'Interessi',
@@ -137,8 +146,9 @@ const it: Ui = {
     unit: 'Business unit',
     newFiles: (n: number) => `+${n} file nuovi`,
     skillLabels: {
-      people: 'Leadership', delivery: 'Delivery', architecture: 'Architettura', cloud: 'Cloud e infrastruttura',
-      backend: 'Back end', frontend: 'Front end', data: 'Dati', quality: 'Qualità', ai: 'AI',
+      people: 'Gestione delle persone', delivery: 'Delivery e stakeholder', architecture: 'Architettura software',
+      cloud: 'Cloud e infrastruttura', backend: 'Back end', frontend: 'Front end', data: 'Dati', quality: 'Qualità',
+      ai: 'AI engineering',
     },
   },
 }

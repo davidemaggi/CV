@@ -16,6 +16,8 @@ export interface Commit {
   body: string
   added: string[]
   removed: string[]
+  /** Outcomes, one bullet each. The ATS edition of the PDF shows these instead of body. */
+  highlights: string[]
   stack: string[]
   client?: string
   /** Business unit inside the company, kept out of the role so parsers can split role and employer. */
@@ -27,6 +29,9 @@ export interface Check {
   issuer: string
   /** 'YYYY-MM' */
   date: string
+  kind: 'cert' | 'course'
+  /** Shown on the web, left out of the PDFs. */
+  minor?: boolean
 }
 
 export interface CheckGroup {
@@ -75,6 +80,7 @@ export interface CvData {
     avatar: string
     links: Link[]
     languages: string[]
+    education: string
   }
   pr: { title: string; number: number; branch: string; target: string }
   summary: string[]

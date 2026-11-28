@@ -1,0 +1,107 @@
+---
+// A4 print view for the plain ATS edition of the PDF: no photo, no band, no git decoration.
+// Same facts as the pull request edition, laid out the way a conservative parser or a hurried recruiter expects:
+// name, headline, contacts, then standard sections with bullet points.
+import '@fontsource/geist/400.css'
+import '@fontsource/geist/600.css'
+import Base from '../../layouts/Base.astro'
+import { LOCALES, getCv, type Locale } from '../../data'
+import { UI } from '../../i18n/ui'
+import { bare, checkLine, pdfChecks, period as fmtPeriod } from '../../lib/print'
+import '../../styles/print-ats.css'
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }))
+}
+
+const locale = Astro.params.lang as Locale
+const cv = getCv(locale)
+const ui = UI[locale]
+const ats = ui.ats
+const { certs, courses } = pdfChecks(cv)
+const skills = cv.files.filter((f) => f.id in ats.skillLabels)
+const author = cv.reviews.find((r) => r.author === 'davidemaggi')
+// The first sentence of the comment talks about "the diff": it only makes sense in the pull request edition.
+const interests = author?.body.replace(/^[^.]*\.\s*/, '')
+const period = (start: string, end: string | null) => fmtPeriod(start, end, ats.present)
+---
+<Base locale={locale} title={cv.meta.title} description={cv.meta.description} print>
+  <div class="a-sheet">
+    <header class="a-head">
+      <h1 class="a-name">{cv.person.name}</h1>
+      <p class="a-role">{cv.person.role}</p>
+      <p class="a-contact">
+        <span>{cv.person.location}</span>
+        <span><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></span>
+        <span><a href={`tel:${cv.person.phone.replace(/[^+\d]/g, '')}`}>{cv.person.phone}</a></span>
+        {cv.person.links.map((l) => <span><a href={l.href}>{bare(l.href)}</a></span>)}
+      </p>
+    </header>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.summary}</h2>
+      {cv.summary.map((p) => <p class="a-p">{p}</p>)}
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.experience}</h2>
+      {cv.commits.map((c) => (
+        <article class="a-job">
+          <div class="a-row">
+            <h3 class="a-job__title">{c.role}</h3>
+            <p class="a-job__dates">{period(c.start, c.end)}</p>
+          </div>
+          <p class="a-job__company">{c.company}</p>
+          {(c.unit || c.client) && (
+            <p class="a-job__sub">
+              {[c.unit && `${ats.unit}: ${c.unit}`, c.client && `${ui.client}: ${c.client}`].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <ul class="a-bullets">{c.highlights.map((h) => <li>{h}</li>)}</ul>
+          <p class="a-stack"><span class="a-label">{ats.stack}:</span> {c.stack.join(', ')}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.skills}</h2>
+      <ul class="a-lines">
+        {skills.map((f) => <li><span class="a-label">{ats.skillLabels[f.id]}:</span> {f.note}</li>)}
+      </ul>
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.education}</h2>
+      <p>{cv.person.education}</p>
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.certifications}</h2>
+      <h3 class="a-sub">{ats.certs}</h3>
+      <ul class="a-lines">{certs.map((c) => <li>{checkLine(c)}</li>)}</ul>
+      <h3 class="a-sub">{ats.courses}</h3>
+      <ul class="a-lines">{courses.map((c) => <li>{checkLine(c)}</li>)}</ul>
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.projects}</h2>
+      <ul class="a-lines">
+        {cv.projects.map((p) => (
+          <li><span class="a-label">{p.name}:</span> {p.tagline} {p.stack.join(', ')}. <a href={`https://github.com/${p.repo}`}>github.com/{p.repo}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="a-section">
+      <h2 class="a-h">{ats.languages}</h2>
+      <p>{cv.person.languages.join(', ')}</p>
+    </section>
+
+    {interests && (
+      <section class="a-section">
+        <h2 class="a-h">{ats.interests}</h2>
+        <p>{interests}</p>
+      </section>
+    )}
+  </div>
+</Base>

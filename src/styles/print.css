@@ -15,7 +15,7 @@ html.is-print {
 .is-print body {
   background: transparent;
   font-size: 8.5pt;
-  line-height: 1.4;
+  line-height: 1.37;
   color: var(--ink);
   /* Ligatures and stylistic alternates can come out as odd glyphs when a parser extracts the text. */
   font-feature-settings: normal;
@@ -34,7 +34,7 @@ html.is-print {
 }
 @media print {
   html.is-print { background: #fff; }
-  .p-sheet { margin: 0; box-shadow: none; }
+  .p-sheet { margin: 0; padding-bottom: 0; box-shadow: none; }
 }
 
 .p-muted { color: var(--ink-3); }
@@ -112,10 +112,10 @@ span.p-git { display: inline-flex; align-items: center; }
 .p-commit { display: flex; align-items: center; gap: 1.6mm; font-size: 7.3pt; color: var(--ink-3); }
 .p-commit .p-muted { font-size: 7.6pt; }
 .p-sha { display: inline-flex; padding: 0.3mm 1mm; border-radius: 3px; background: var(--violet-100); color: var(--violet-500); }
-.p-job__body { margin-top: 0.6mm; color: var(--ink-2); }
-.p-diff { display: flex; flex-wrap: wrap; gap: 0 3.5mm; margin-top: 0.5mm; font: 500 7.3pt/1.45 var(--mono); }
-.p-diff__add { color: var(--green); }
-.p-diff__del { color: var(--red); }
+.p-wins { margin-top: 0.6mm; padding-left: 3.2mm; list-style: disc; color: var(--ink-2); }
+.p-wins li::marker { color: var(--violet-500); }
+/* Drawn as outlines (decoration), so the "+ / -" lines stay out of the extracted text. */
+.p-diff { display: flex; flex-wrap: wrap; gap: 0.6mm 3.5mm; margin-top: 0.6mm; font-size: 7.1pt; }
 .p-stack { margin-top: 0.3mm; font-size: 7.6pt; color: var(--ink-3); }
 .p-stack .p-label { color: var(--ink-2); }
 
