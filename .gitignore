@@ -8,8 +8,6 @@ dist/
 # generated PDFs (built in CI)
 public/*.pdf
 public/og.png
-# PDFs with the phone number (npm run pdf:private), never committed
-private/
 
 # test output
 test-results/

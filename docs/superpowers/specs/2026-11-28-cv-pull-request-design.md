@@ -18,7 +18,7 @@ Easter egg leggeri: coriandoli al Merge, un comando/scorciatoia nascosta che mos
 ## Contenuti
 Fonte: `../davidemaggi.dev/src/desktop/resources/` (about, calendar, certManager, projects, profile).
 - Alpitour (2020–2022) ha le stesse date di Head of Java @ Engineering: va presentato come cliente seguito per Engineering in quel periodo, non come impiego separato.
-- Email: `davide.maggi@proton.me`. Telefono: "su richiesta".
+- Email: `davide.maggi@proton.me`. Telefono: `+39 351 573 1316`.
 - Tono informale e umano come sul sito; tutti i testi IT ed EN passano dalla skill humanizer.
 
 ## Architettura

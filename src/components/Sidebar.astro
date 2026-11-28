@@ -23,7 +23,7 @@ const { cv, ui } = Astro.props
     <ul class="side__list side__links">
       <li><a href={`mailto:${cv.person.email}`}><Icon name="mail" />{cv.person.email}</a></li>
       {cv.person.links.map((l) => <li><a href={l.href} rel="me noopener" target="_blank"><Icon name="link" />{l.handle}</a></li>)}
-      <li class="muted"><Icon name="phone" />{ui.sidebar.phone}: {cv.person.phone}</li>
+      <li><Icon name="phone" /><a href={`tel:${cv.person.phone.replace(/[^+\d]/g, '')}`}>{cv.person.phone}</a></li>
     </ul>
   </section>
 </aside>

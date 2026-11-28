@@ -7,7 +7,6 @@ const en: LocaleText = {
   },
   role: 'Engineering Manager & Software Architect',
   location: 'Rapallo (Genoa), Italy',
-  phone: 'On request',
   languages: ['Italian (native)', 'English (C2)', 'French', 'Spanish'],
   prTitle: 'feat: hire Davide Maggi',
   summary: [

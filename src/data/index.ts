@@ -20,7 +20,6 @@ export function getCv(locale: Locale): CvData {
       links: [...PERSON.links],
       role: t.role,
       location: t.location,
-      phone: t.phone,
       languages: t.languages,
     },
     pr: { ...PR, title: t.prTitle },

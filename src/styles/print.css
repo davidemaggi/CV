@@ -48,7 +48,7 @@ html.is-print {
 
 /* ---------- band ---------- */
 .p-band {
-  display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center;
+  display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center;
   margin: 0 -14mm; padding: 7mm 14mm 6mm;
   color: #fff;
   background:
@@ -58,7 +58,7 @@ html.is-print {
 .p-name { font: 800 28pt/1 var(--display); letter-spacing: -0.02em; }
 .p-role { margin-top: 1mm; font: 600 11.5pt/1.2 var(--display); color: var(--violet-100); letter-spacing: -0.01em; }
 .p-sentence {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 1mm 1.8mm;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1mm 1.3mm;
   margin-top: 3.2mm; color: var(--violet-200); font-size: 7.8pt;
 }
 .p-pr { font-size: 8pt; color: #fff; }

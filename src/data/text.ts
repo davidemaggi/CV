@@ -6,7 +6,6 @@ export interface LocaleText {
   meta: { title: string; description: string }
   role: string
   location: string
-  phone: string
   languages: string[]
   prTitle: string
   summary: string[]

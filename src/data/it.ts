@@ -7,7 +7,6 @@ const it: LocaleText = {
   },
   role: 'Engineering Manager & Software Architect',
   location: 'Rapallo (Genova)',
-  phone: 'Su richiesta',
   languages: ['Italiano (madrelingua)', 'Inglese (C2)', 'Francese', 'Spagnolo'],
   prTitle: 'feat: assumere Davide Maggi',
   summary: [

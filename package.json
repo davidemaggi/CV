@@ -9,7 +9,6 @@
     "preview": "astro preview",
     "test": "vitest run",
     "pdf": "node scripts/pdf.mjs",
-    "pdf:private": "astro build && node scripts/pdf.mjs --private",
     "test:pdf": "node --test tests/pdf.test.mjs"
   },
   "dependencies": {

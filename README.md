@@ -36,7 +36,6 @@ npm run dev                       # http://localhost:4321/CV/
 | `npm run build` | Builds the site into `dist/` |
 | `npm run pdf` | Prints the PDFs and `og.png` into `dist/` (run `build` first) |
 | `npm run test:pdf` | Checks the PDFs the way an ATS reads them: A4, two pages at most, headings alone on their line, no git decoration in the text, no Type 3 fonts |
-| `PHONE="+39 ..." npm run pdf:private` | Builds a copy with your phone number into `private/` (gitignored). The public PDFs never include it |
 
 ## Deploy
 

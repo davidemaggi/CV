@@ -69,6 +69,7 @@ for (const lang of ['it', 'en']) {
     assert.equal(ps[0].items[0].str.trim(), 'Davide Maggi')
     assert.equal(all[1], 'Engineering Manager & Software Architect')
     assert.match(text, /davide\.maggi@proton\.me/)
+    assert.match(text, /\+39 351 573 1316/)
     assert.match(text, /linkedin\.com\/in\/davidemaggi/)
 
     // Each section heading is alone on its line, in the usual order.

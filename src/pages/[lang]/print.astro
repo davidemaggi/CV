@@ -36,8 +36,6 @@ const author = cv.reviews.find((r) => r.author === 'davidemaggi')
 const period = (start: string, end: string | null) =>
   `${formatMonthNumeric(start)} - ${end ? formatMonthNumeric(end) : ats.present}`
 const bare = (href: string) => href.replace(/^https:\/\/(www\.)?/, '')
-// Only set for the private copy (npm run pdf:private), so the public PDF never carries a phone number.
-const phone = process.env.PHONE?.trim()
 ---
 <Base locale={locale} title={cv.meta.title} description={cv.meta.description} print>
   <div class="p-sheet">
@@ -58,7 +56,7 @@ const phone = process.env.PHONE?.trim()
     <p class="p-contact">
       <span>{cv.person.location}</span>
       <span><a href={`mailto:${cv.person.email}`}>{cv.person.email}</a></span>
-      {phone && <span><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></span>}
+      <span><a href={`tel:${cv.person.phone.replace(/[^+\d]/g, '')}`}>{cv.person.phone}</a></span>
       {cv.person.links.map((l) => <span><a href={l.href}>{bare(l.href)}</a></span>)}
     </p>
 
