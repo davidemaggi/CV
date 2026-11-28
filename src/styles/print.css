@@ -124,6 +124,10 @@ span.p-git { display: inline-flex; align-items: center; }
 .p-group { break-inside: avoid; }
 .p-group__h { font: 600 8.3pt/1.3 var(--sans); color: var(--violet); }
 .p-group .p-lines { font-size: 7.9pt; gap: 0; }
+/* Each group runs as one paragraph: same linear text order for parsers, a third of the height. */
+.p-group .p-lines { display: block; }
+.p-group .p-lines li { display: inline; white-space: nowrap; }
+.p-group .p-lines li:not(:last-child)::after { content: '\00a0· '; white-space: normal; color: var(--ink-3); }
 
 /* ---------- footer ---------- */
 .p-foot {

@@ -99,7 +99,8 @@ for (const lang of ['it', 'en']) for (const suffix of ['', '-ats']) {
       assert.ok(at >= 0, `no line "${role} ${dates}"`)
       assert.equal(all[at + 1], company)
     }
-    job('Engineering Manager & Software Architect', `06/2022 - ${present}`, 'Accenture Industry X')
+    job('Engineering Manager & Software Architect', `06/2026 - ${present}`, 'Accenture Industry X')
+    job('Software Architect & Tech Lead', '06/2022 - 05/2026', 'Accenture Industry X')
     job('Head of Java Development', '04/2020 - 05/2022', 'Engineering S.p.A.')
 
     for (const d of DECORATION) assert.doesNotMatch(text, d)

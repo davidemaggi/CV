@@ -22,8 +22,17 @@ export const COMMITS = [
     sha: 'a22c0de',
     company: 'Accenture Industry X',
     logo: 'logos/accenture.svg',
-    start: '2022-06',
+    start: '2026-06',
     end: null,
+    stack: ['Microservices', 'Micro-frontends', 'Kubernetes', 'Azure', 'CI/CD'],
+  },
+  {
+    id: 'accenture-architect',
+    sha: 'a7ch1t3',
+    company: 'Accenture Industry X',
+    logo: 'logos/accenture.svg',
+    start: '2022-06',
+    end: '2026-05',
     stack: ['Microservices', 'Micro-frontends', 'Kubernetes', '.NET', 'React', 'PostgreSQL', 'MongoDB', 'RabbitMQ', 'GraphQL', 'Redis', 'Azure', 'IoT'],
   },
   {
@@ -34,7 +43,7 @@ export const COMMITS = [
     logo: 'logos/engineering.svg',
     start: '2020-04',
     end: '2022-05',
-    stack: ['Java', 'Spring', 'Angular', 'Node.js', 'Electron', 'Kafka', 'Elastic', 'AWS', 'Couchbase', 'DB2', 'DevOps'],
+    stack: ['Java', 'Spring', 'Angular', 'Node.js', 'Electron', 'Kafka', 'Elasticsearch', 'AWS', 'Couchbase', 'DB2', 'DevOps'],
   },
   {
     id: 'engineering-architect',
