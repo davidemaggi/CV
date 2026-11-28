@@ -1,0 +1,44 @@
+# CV
+
+My CV, written as a pull request: `feat: hire Davide Maggi`. The commits are my jobs, the checks are my certifications and the files changed are my skills. When you're done reviewing, hit Merge.
+
+- Web: [davidemaggi.github.io/CV](https://davidemaggi.github.io/CV/) (Italian and English)
+- PDF: [Italiano](https://davidemaggi.github.io/CV/davide-maggi-cv-it.pdf) · [English](https://davidemaggi.github.io/CV/davide-maggi-cv-en.pdf)
+
+Tip: on the web version, press `g` then `l`.
+
+## How it's built
+
+It's an [Astro](https://astro.build) static site with no framework on the client, just one small script for the tabs, the merge animation and the git log easter egg. Without JavaScript you still get the whole page.
+
+The content lives in `src/data/`:
+
+- `shared.ts` holds what doesn't change between languages: dates, stacks, certifications, projects.
+- `it.ts` and `en.ts` hold the copy.
+
+The tests check that the two languages stay in sync, so a job added to one and forgotten in the other fails the build.
+
+The PDFs aren't hand-made. `scripts/pdf.mjs` opens the A4 print view (`/it/print/`, `/en/print/`) in headless Chromium and prints it. The text stays selectable, so an ATS can read it. The same script screenshots the social preview image.
+
+## Running it
+
+```sh
+npm install
+npx playwright install chromium   # first time only, for the PDFs
+npm run dev                       # http://localhost:4321/CV/
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Data and formatting tests |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run pdf` | Prints the PDFs and `og.png` into `dist/` (run `build` first) |
+| `npm run test:pdf` | Checks the PDFs: A4, two pages at most, text extractable |
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds, prints the PDFs and publishes everything to GitHub Pages.
+
+One-time setup: in the repo settings, under **Pages**, set the source to **GitHub Actions**.
+
+The site is served under `/CV/`. To use a custom domain or a different repo name, set the `SITE` and `BASE` environment variables in the workflow, for example `BASE=/` with a `CNAME`.
