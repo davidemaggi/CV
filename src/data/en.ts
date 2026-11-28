@@ -29,7 +29,7 @@ const en: LocaleText = {
   commits: {
     accenture: {
       message: 'feat(team): lead the people building a quality management platform',
-      role: 'Manager, System Architect',
+      role: 'Engineering Manager & Software Architect',
       body: 'I manage the team behind a quality management solution. The job is mostly people and delivery: goals, planning, growing the team and keeping stakeholders aligned on priorities and results. I designed the system architecture, so I still steer the technical choices and check that what we build fits both the business and the technical requirements.',
       added: ['a team to grow', 'stakeholders to keep aligned', 'the roadmap'],
       removed: ['most of my own commits'],

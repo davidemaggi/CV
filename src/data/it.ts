@@ -29,7 +29,7 @@ const it: LocaleText = {
   commits: {
     accenture: {
       message: 'feat(team): guidare chi costruisce una piattaforma per la qualità',
-      role: 'Manager, System Architect',
+      role: 'Engineering Manager & Software Architect',
       body: 'Gestisco il team che sviluppa una soluzione per la gestione della qualità. Il lavoro è soprattutto persone e delivery: obiettivi, pianificazione, crescita del team e stakeholder allineati su priorità e risultati. L\'architettura del sistema l\'ho progettata io, quindi continuo a indirizzare le scelte tecniche e a controllare che quello che costruiamo stia in piedi sia per il business che per la tecnica.',
       added: ['un team da far crescere', 'stakeholder da tenere allineati', 'la roadmap'],
       removed: ['gran parte dei miei commit'],
