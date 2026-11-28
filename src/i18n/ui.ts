@@ -37,6 +37,7 @@ const en = {
     copy: 'Copy email',
     copied: 'Copied',
     download: 'Download PDF',
+    downloadAts: 'Plain PDF (ATS)',
   },
   commitsTitle: (n: number) => `${n} commits, newest first`,
   client: 'Client',
@@ -52,6 +53,7 @@ const en = {
   close: 'Close',
   printFooter: 'Web version with fewer page breaks',
   avatarAlt: 'Photo of Davide Maggi',
+  pdfAtsHint: 'Plain version with no photo or graphics, for job portals',
   // Print/PDF: standard headings an ATS recognizes. The git flavor goes next to them, never in place of them.
   ats: {
     summary: 'Summary',
@@ -115,6 +117,7 @@ const it: Ui = {
     copy: 'Copia email',
     copied: 'Copiata',
     download: 'Scarica il PDF',
+    downloadAts: 'PDF semplice (ATS)',
   },
   commitsTitle: (n: number) => `${n} commit, dal più recente`,
   client: 'Cliente',
@@ -130,6 +133,7 @@ const it: Ui = {
   close: 'Chiudi',
   printFooter: 'Versione web, con meno salti pagina',
   avatarAlt: 'Foto di Davide Maggi',
+  pdfAtsHint: 'Versione semplice senza foto né grafica, per i portali di recruiting',
   ats: {
     summary: 'Profilo',
     experience: 'Esperienza',

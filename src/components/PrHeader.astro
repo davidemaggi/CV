@@ -4,8 +4,8 @@ import type { CvData } from '../data/types'
 import type { Ui } from '../i18n/ui'
 import { currentMonth, monthsBetween } from '../lib/format'
 
-interface Props { cv: CvData; ui: Ui; pdfHref: string; otherHref: string }
-const { cv, ui, pdfHref, otherHref } = Astro.props
+interface Props { cv: CvData; ui: Ui; pdfs: { pr: string; ats: string }; otherHref: string }
+const { cv, ui, pdfs, otherHref } = Astro.props
 const base = import.meta.env.BASE_URL
 const first = cv.commits[cv.commits.length - 1]
 const years = Math.floor(monthsBetween(first.start, currentMonth()) / 12)
@@ -19,7 +19,8 @@ const [titleType, ...titleRest] = cv.pr.title.split(' ')
     </a>
     <nav class="band__tools" aria-label="Tools">
       <a class="tool" href={otherHref} hreflang={ui.switchLangHref} lang={ui.switchLangHref}><Icon name="globe" />{ui.switchLang}</a>
-      <a class="tool" href={pdfHref} download><Icon name="download" />PDF</a>
+      <a class="tool" href={pdfs.pr} download><Icon name="download" />PDF</a>
+      <a class="tool" href={pdfs.ats} download title={ui.pdfAtsHint}><Icon name="download" />PDF ATS</a>
     </nav>
   </div>
 

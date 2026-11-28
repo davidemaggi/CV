@@ -2,8 +2,8 @@
 import Icon from './Icon.astro'
 import type { CvData } from '../data/types'
 import type { Ui } from '../i18n/ui'
-interface Props { cv: CvData; ui: Ui; pdfHref: string }
-const { cv, ui, pdfHref } = Astro.props
+interface Props { cv: CvData; ui: Ui; pdfs: { pr: string; ats: string } }
+const { cv, ui, pdfs } = Astro.props
 const checks = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
 const linkedin = cv.person.links.find((l) => l.label === 'LinkedIn')!
 ---
@@ -35,7 +35,8 @@ const linkedin = cv.person.links.find((l) => l.label === 'LinkedIn')!
         <a class="contact contact--primary" href={`mailto:${cv.person.email}`}><Icon name="mail" /><span>{cv.person.email}</span></a>
         <button class="contact" type="button" data-copy={cv.person.email} data-copied={ui.merge.copied}><Icon name="copy" /><span>{ui.merge.copy}</span></button>
         <a class="contact" href={linkedin.href} target="_blank" rel="noopener"><Icon name="link" /><span>LinkedIn</span></a>
-        <a class="contact" href={pdfHref} download><Icon name="download" /><span>{ui.merge.download}</span></a>
+        <a class="contact" href={pdfs.pr} download><Icon name="download" /><span>{ui.merge.download}</span></a>
+        <a class="contact" href={pdfs.ats} download title={ui.pdfAtsHint}><Icon name="download" /><span>{ui.merge.downloadAts}</span></a>
       </div>
     </div>
   </div>
