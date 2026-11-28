@@ -2,9 +2,11 @@
 
 My CV, written as a pull request: `feat: hire Davide Maggi`. The commits are my jobs, the checks are my certifications and the files changed are my skills. When you're done reviewing, hit Merge.
 
-- Web: [davidemaggi.github.io/CV](https://davidemaggi.github.io/CV/) (Italian and English)
-- PDF, pull request edition: [Italiano](https://davidemaggi.github.io/CV/davide-maggi-cv-it.pdf) · [English](https://davidemaggi.github.io/CV/davide-maggi-cv-en.pdf)
-- PDF, plain ATS edition: [Italiano](https://davidemaggi.github.io/CV/davide-maggi-cv-it-ats.pdf) · [English](https://davidemaggi.github.io/CV/davide-maggi-cv-en-ats.pdf)
+- Web: Italian at `/it/`, English at `/en/`
+- PDF, pull request edition: `/davide-maggi-cv-it.pdf`, `/davide-maggi-cv-en.pdf`
+- PDF, plain ATS edition: `/davide-maggi-cv-it-ats.pdf`, `/davide-maggi-cv-en-ats.pdf`
+
+It ships as a Docker image on the GitHub Container Registry (see [Deploy](#deploy)).
 
 Tip: on the web version, press `g` then `l`.
 
@@ -28,7 +30,7 @@ The print view is laid out for ATS parsers first: one column, plain section head
 ```sh
 npm install
 npx playwright install chromium   # first time only, for the PDFs
-npm run dev                       # http://localhost:4321/CV/
+npm run dev                       # http://localhost:4321/
 ```
 
 | Command | What it does |
@@ -40,8 +42,26 @@ npm run dev                       # http://localhost:4321/CV/
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which tests, builds, prints the PDFs and publishes everything to GitHub Pages.
+The site ships as a Docker image. The `Dockerfile` has two stages:
 
-One-time setup: in the repo settings, under **Pages**, set the source to **GitHub Actions**.
+1. `build`, on the Playwright image: runs the tests, builds the site, prints the PDFs and checks them. If any of that fails, the image doesn't build.
+2. The final image: unprivileged nginx (`docker/nginx.conf`) serving `dist/` on port 8080. No Node, no Chromium.
 
-The site is served under `/CV/`. To use a custom domain or a different repo name, set the `SITE` and `BASE` environment variables in the workflow, for example `BASE=/` with a `CNAME`.
+`SITE` is the public URL of the site (canonical links, Open Graph tags, the link in the PDF footer). Pass it at build time:
+
+```sh
+docker build --build-arg SITE=https://cv.example.com -t cv .
+docker run --rm -p 8080:8080 cv   # http://localhost:8080/
+```
+
+Every push to `main` (and every `v*` tag) runs `.github/workflows/docker.yml`, which builds the image and pushes it to `ghcr.io/<owner>/<repo>` with the `latest`, `sha-<commit>` and, for tags, version tags. Set the public URL in the repository variable `SITE_URL` (Settings, Secrets and variables, Actions, Variables). The package starts out private on GHCR: make it public from its settings page if the server should pull it without logging in.
+
+To push by hand instead:
+
+```sh
+echo $GITHUB_TOKEN | docker login ghcr.io -u <user> --password-stdin
+docker build --build-arg SITE=https://cv.example.com -t ghcr.io/<user>/cv:latest .
+docker push ghcr.io/<user>/cv:latest
+```
+
+The site is served from the root of its domain. To put it under a sub-path, set `BASE` (for example `BASE=/cv`) in the Dockerfile and adjust `docker/nginx.conf`.

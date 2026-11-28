@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config'
 
-// Published at https://davidemaggi.github.io/CV/. Override with SITE / BASE for a custom domain.
+// Shipped as a Docker image (see Dockerfile) and served from the root of its own domain.
+// SITE is the public URL, used for canonical links, Open Graph and the PDF footer: pass it at build time.
+// BASE only matters if the site ever lives under a sub-path.
 export default defineConfig({
-  site: process.env.SITE ?? 'https://davidemaggi.github.io',
-  base: process.env.BASE ?? '/CV',
+  site: process.env.SITE ?? 'http://localhost:8080',
+  base: process.env.BASE ?? '/',
   trailingSlash: 'always',
 })

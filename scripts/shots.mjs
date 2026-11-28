@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import { preview } from 'astro'
 
 const server = await preview({ server: { port: 4329 }, logLevel: 'error' })
-const url = 'http://localhost:4329/CV'
+const url = `http://localhost:4329${(process.env.BASE ?? '/').replace(/\/$/, '')}`
 const browser = await chromium.launch()
 const shots = [
   { name: 'en-desktop', path: '/en/', w: 1440, h: 900, full: true },

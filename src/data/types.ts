@@ -53,6 +53,8 @@ export interface Project {
   repo: string
   icon: string
   tagline: string
+  /** Functional description for the ATS edition, no wordplay. */
+  atsTagline: string
   stack: string[]
 }
 
@@ -84,6 +86,7 @@ export interface CvData {
   }
   pr: { title: string; number: number; branch: string; target: string }
   summary: string[]
+  ats: { summary: string[]; interests: string }
   reviews: Review[]
   commits: Commit[]
   checkGroups: CheckGroup[]

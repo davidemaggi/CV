@@ -72,7 +72,7 @@ const en = {
     newFiles: (n: number) => `+${n} new files`,
     skillLabels: {
       people: 'People management', delivery: 'Delivery & stakeholders', architecture: 'Software architecture',
-      cloud: 'Cloud & infrastructure', backend: 'Back end', frontend: 'Front end', data: 'Data', quality: 'Quality',
+      cloud: 'Cloud & infrastructure', backend: 'Backend', frontend: 'Frontend', data: 'Data', quality: 'Quality',
       ai: 'AI engineering',
     } as Record<string, string>,
   },
@@ -151,7 +151,7 @@ const it: Ui = {
     newFiles: (n: number) => `+${n} file nuovi`,
     skillLabels: {
       people: 'Gestione delle persone', delivery: 'Delivery e stakeholder', architecture: 'Architettura software',
-      cloud: 'Cloud e infrastruttura', backend: 'Back end', frontend: 'Front end', data: 'Dati', quality: 'Qualità',
+      cloud: 'Cloud e infrastruttura', backend: 'Backend', frontend: 'Frontend', data: 'Dati', quality: 'Qualità',
       ai: 'AI engineering',
     },
   },

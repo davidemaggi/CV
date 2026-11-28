@@ -15,7 +15,7 @@ html.is-print {
 .is-print body {
   background: transparent;
   font-size: 8.5pt;
-  line-height: 1.37;
+  line-height: 1.35;
   color: var(--ink);
   /* Ligatures and stylistic alternates can come out as odd glyphs when a parser extracts the text. */
   font-feature-settings: normal;
@@ -87,7 +87,7 @@ html.is-print {
 .p-contact span::before { content: '·'; display: inline-block; width: 3.6mm; text-align: center; color: var(--line-2); }
 
 /* ---------- sections ---------- */
-.p-section { margin-top: 2.6mm; }
+.p-section { margin-top: 2.4mm; }
 .p-hrow {
   display: flex; align-items: baseline; gap: 2.5mm;
   margin-bottom: 1.5mm; padding-bottom: 0.8mm; border-bottom: 1.5px solid var(--violet);

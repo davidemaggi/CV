@@ -8,7 +8,7 @@ import { chromium } from 'playwright'
 const LOCALES = ['it', 'en']
 const EDITIONS = [{ route: 'print', suffix: '' }, { route: 'print-ats', suffix: '-ats' }]
 const PORT = 4331
-const base = (process.env.BASE ?? '/CV').replace(/\/$/, '')
+const base = (process.env.BASE ?? '/').replace(/\/$/, '')
 
 const server = await preview({ root: process.cwd(), server: { port: PORT }, logLevel: 'warn' })
 const browser = await chromium.launch()

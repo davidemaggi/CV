@@ -1,7 +1,8 @@
 ---
 // A4 print view for the plain ATS edition of the PDF: no photo, no band, no git decoration.
 // Same facts as the pull request edition, laid out the way a conservative parser or a hurried recruiter expects:
-// name, headline, contacts, then standard sections with bullet points.
+// name, headline, contacts, then standard sections with bullet points. Summary, projects and interests use the
+// plain-register texts (cv.ats, atsTagline); the pull request edition keeps the voice.
 import '@fontsource/geist/400.css'
 import '@fontsource/geist/600.css'
 import Base from '../../layouts/Base.astro'
@@ -20,9 +21,6 @@ const ui = UI[locale]
 const ats = ui.ats
 const { certs, courses } = pdfChecks(cv)
 const skills = cv.files.filter((f) => f.id in ats.skillLabels)
-const author = cv.reviews.find((r) => r.author === 'davidemaggi')
-// The first sentence of the comment talks about "the diff": it only makes sense in the pull request edition.
-const interests = author?.body.replace(/^[^.]*\.\s*/, '')
 const period = (start: string, end: string | null) => fmtPeriod(start, end, ats.present)
 ---
 <Base locale={locale} title={cv.meta.title} description={cv.meta.description} print>
@@ -40,7 +38,7 @@ const period = (start: string, end: string | null) => fmtPeriod(start, end, ats.
 
     <section class="a-section">
       <h2 class="a-h">{ats.summary}</h2>
-      {cv.summary.map((p) => <p class="a-p">{p}</p>)}
+      {cv.ats.summary.map((p) => <p class="a-p">{p}</p>)}
     </section>
 
     <section class="a-section">
@@ -87,7 +85,7 @@ const period = (start: string, end: string | null) => fmtPeriod(start, end, ats.
       <h2 class="a-h">{ats.projects}</h2>
       <ul class="a-lines">
         {cv.projects.map((p) => (
-          <li><span class="a-label">{p.name}:</span> {p.tagline} {p.stack.join(', ')}. <a href={`https://github.com/${p.repo}`}>github.com/{p.repo}</a></li>
+          <li><span class="a-label">{p.name}:</span> {p.atsTagline} {p.stack.join(', ')}. <a href={`https://github.com/${p.repo}`}>github.com/{p.repo}</a></li>
         ))}
       </ul>
     </section>
@@ -97,11 +95,9 @@ const period = (start: string, end: string | null) => fmtPeriod(start, end, ats.
       <p>{cv.person.languages.join(', ')}</p>
     </section>
 
-    {interests && (
-      <section class="a-section">
-        <h2 class="a-h">{ats.interests}</h2>
-        <p>{interests}</p>
-      </section>
-    )}
+    <section class="a-section">
+      <h2 class="a-h">{ats.interests}</h2>
+      <p>{cv.ats.interests}</p>
+    </section>
   </div>
 </Base>
