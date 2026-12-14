@@ -32,6 +32,8 @@ export interface Check {
   kind: 'cert' | 'course'
   /** Shown on the web, left out of the PDFs. */
   minor?: boolean
+  /** Public verification page (e.g. Credly), linked from the name on the web. */
+  url?: string
 }
 
 export interface CheckGroup {

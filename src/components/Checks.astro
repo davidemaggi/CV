@@ -21,7 +21,9 @@ const total = cv.checkGroups.reduce((n, g) => n + g.checks.length, 0)
             {g.checks.map((c) => (
               <li class="check">
                 <Icon name="check" class="ok" />
-                <span class="check__name">{c.name}</span>
+                {c.url
+                  ? <a class="check__name" href={c.url} target="_blank" rel="noreferrer">{c.name}</a>
+                  : <span class="check__name">{c.name}</span>}
                 <span class="check__issuer muted">{c.issuer}</span>
                 <time class="check__date" datetime={c.date}>{formatMonth(c.date, cv.locale)}</time>
               </li>

@@ -75,14 +75,14 @@ export const COMMITS = [
 ] as const
 
 // kind: 'cert' is an exam-based certification, 'course' is training. minor: kept on the web, left out of the PDFs.
-type CheckFact = { name: string; issuer: string; date: string; kind: 'cert' | 'course'; minor?: boolean }
+type CheckFact = { name: string; issuer: string; date: string; kind: 'cert' | 'course'; minor?: boolean; url?: string }
 
 export const CHECKS: Record<string, CheckFact[]> = {
   leadership: [
     { name: 'People Leadership', issuer: 'Accenture', date: '2024-10', kind: 'course' },
     { name: 'Professional Scrum Master I (PSM I)', issuer: 'Scrum.org', date: '2019-07', kind: 'cert' },
     { name: 'Project Management Program', issuer: 'IBMI', date: '2020-05', kind: 'course' },
-    { name: 'EF SET English 92/100 (C2 Proficient)', issuer: 'EF SET', date: '2020-05', kind: 'cert' },
+    { name: 'EF SET English 92/100 (C2 Proficient)', issuer: 'EF SET', date: '2020-05', kind: 'cert', minor: true },
     { name: 'Digital Technologies and the Future of Manufacturing', issuer: 'University of Michigan', date: '2022-05', kind: 'course' },
     { name: 'Industrial IoT on Google Cloud', issuer: 'Google', date: '2022-04', kind: 'course' },
     { name: 'Nexi Dev Training Program', issuer: 'Nexi', date: '2020-06', kind: 'course', minor: true },
@@ -90,6 +90,7 @@ export const CHECKS: Record<string, CheckFact[]> = {
     { name: 'Maritime Logistics and Supply Chain Management', issuer: 'TH Lübeck', date: '2017-06', kind: 'course' },
   ],
   ai: [
+    { name: 'Claude Certified Architect, Foundations', issuer: 'Anthropic', date: '2026-12', kind: 'cert', url: 'https://www.credly.com/badges/9c570129-4bce-4c44-b76d-4322788aa063/public_url' },
     { name: 'Reinvention with Agentic AI', issuer: 'Accenture', date: '2025-12', kind: 'course' },
     { name: 'Agentic AI Nanodegree', issuer: 'Udacity', date: '2025-11', kind: 'course' },
     { name: 'Azure AI Fundamentals', issuer: 'Microsoft', date: '2024-12', kind: 'cert' },

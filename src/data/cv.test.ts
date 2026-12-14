@@ -17,7 +17,7 @@ describe('cv data', () => {
   it('keeps checks identical in structure across locales', () => {
     expect(it_.checkGroups.map((g) => [g.id, g.checks.length])).toEqual(en.checkGroups.map((g) => [g.id, g.checks.length]))
     const total = en.checkGroups.reduce((n, g) => n + g.checks.length, 0)
-    expect(total).toBe(25)
+    expect(total).toBe(26)
   })
 
   it('orders commits newest first with valid ranges', () => {
